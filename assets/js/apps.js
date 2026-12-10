@@ -47,15 +47,6 @@ window.APPS = [
     shots: 3
   },
   {
-    slug: "hexora",
-    name: "Hexora: Stack & Merge",
-    package: "com.dilawarzaman.hexora",
-    type: "game",
-    tag: "Puzzle game",
-    description: "Stack, merge and clear glossy hexagons in a calm puzzle game. Fully offline.",
-    shots: 3
-  },
-  {
     slug: "wildroot-run",
     name: "Wildroot Run",
     package: "com.dilawarzaman.wildrootrun",
@@ -65,39 +56,12 @@ window.APPS = [
     shots: 3
   },
   {
-    slug: "pech-kas",
-    name: "Pech Kas: Bolt Workshop",
-    package: "com.dilawarzaman.pechkas",
-    type: "game",
-    tag: "Puzzle game",
-    description: "Unscrew colourful bolts, sort them into toolboxes and clear 150 workshop benches.",
-    shots: 3
-  },
-  {
-    slug: "royal-dice-arena",
-    name: "Royal Dice Arena",
-    package: "com.loecapital.royaldicearena",
-    type: "game",
-    tag: "Board game",
-    description: "Elegant offline Ludo with smart computer rivals and local multiplayer.",
-    shots: 3
-  },
-  {
     slug: "brick-breaker",
     name: "Brick Breaker",
     package: "com.dilawarzaman.brickbreaker",
     type: "game",
     tag: "Arcade game",
     description: "Smash bricks across 150 levels, 6 worlds and 3 modes. No ads, fully offline.",
-    shots: 3
-  },
-  {
-    slug: "snapsize",
-    name: "SnapSize: Photo Resizer & KB",
-    package: "com.dilawarzaman.snapsize",
-    type: "tool",
-    tag: "Utility",
-    description: "Resize and compress photos to an exact KB size. Fully offline, no ads.",
     shots: 3
   },
   {

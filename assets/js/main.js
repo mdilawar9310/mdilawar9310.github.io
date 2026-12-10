@@ -101,6 +101,51 @@
     grid.appendChild(card);
   });
 
+  // ---- Structured data (built from the app list and the visible FAQ so it never goes stale) ----
+  var SITE = "https://mdilawar9310.github.io/";
+  function addJsonLd(data) {
+    var s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify(data);
+    document.head.appendChild(s);
+  }
+  addJsonLd({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Android apps and games by Dilawar Zaman",
+    "itemListElement": apps.map(function (app, i) {
+      return {
+        "@type": "ListItem",
+        "position": i + 1,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": app.name,
+          "operatingSystem": "Android",
+          "applicationCategory": app.type === "game" ? "GameApplication" : "UtilitiesApplication",
+          "description": app.description,
+          "image": SITE + "assets/apps/" + app.slug + "/icon.webp",
+          "url": PLAY_URL + app.package,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "creator": { "@id": SITE + "#person" }
+        }
+      };
+    })
+  });
+  var faqItems = document.querySelectorAll(".faq-item");
+  if (faqItems.length) {
+    addJsonLd({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": Array.prototype.map.call(faqItems, function (d) {
+        return {
+          "@type": "Question",
+          "name": d.querySelector("summary").textContent.trim(),
+          "acceptedAnswer": { "@type": "Answer", "text": d.querySelector("p").textContent.trim() }
+        };
+      })
+    });
+  }
+
   // Give each card its own colour, taken from the most vivid pixels of its icon.
   function tintFromIcon(img, card) {
     function apply() {
