@@ -2,26 +2,40 @@
 
 Live site: https://mdilawar9310.github.io/
 
-Plain HTML, CSS and JavaScript. No build step, no trackers.
+Plain HTML, CSS and JavaScript, no trackers. A small Python script builds `index.html`
+so the app cards, structured data (for Google) and CSS are all inside the page, which
+keeps it fast and fully readable by search engines.
 
-## Add a new app
+## Files
 
-1. Create a folder `assets/apps/<slug>/` (lowercase, dashes, e.g. `my-new-game`).
-2. Put these files in it, as WebP:
+- `src/index.html` — the page template (edit text here, never in `index.html`)
+- `src/styles.css` — all styles (inlined into the page by the build)
+- `data/apps.json` — the list of apps shown in "Selected work"
+- `assets/js/main.js` — theme toggle, menu, filters, screenshot viewer, quote form
+- `tools/build.py` — builds `index.html` and `sitemap.xml`
+- `index.html`, `sitemap.xml` — generated, don't edit by hand
+
+## Build
+
+Needs Python 3 with Pillow (`pip install pillow`):
+
+    python tools/build.py
+
+Then commit and push. GitHub Pages updates in about a minute.
+
+## Add or remove an app
+
+1. Create `assets/apps/<slug>/` (lowercase, dashes, e.g. `my-new-game`) with, as WebP:
    - `icon.webp` (square, about 256×256)
    - `shot-1.webp`, `shot-2.webp`, `shot-3.webp` (phone screenshots, about 1080px tall)
-3. Open `assets/js/apps.js` and copy an existing entry. Change:
-   - `slug`: the folder name from step 1
-   - `name`: the app name as shown on Google Play
-   - `package`: the package name (the `id=` part of the Play link)
-   - `type`: `"game"` or `"tool"` (controls the All / Games / Tools filter)
-   - `tag`: a short label, e.g. `"Puzzle game"` or `"Utility"`
-   - `description`: one line
-   - `shots`: how many screenshots you added
-   - Optional: `featured: true` (accent border), `stat: "1K+ Downloads"` (highlighted pill),
-     `meta: "Android · Google Play"` (small line), `tags: ["Android", "Game"]` (chips).
+2. Add an entry to `data/apps.json` (copy an existing one):
+   - `slug`, `name` (as on Google Play), `package` (the `id=` part of the Play link)
+   - `type`: `"game"` or `"tool"`; `tag`: short label; `description`: one line; `shots`: how many
+   - Optional: `featured: true` (big card), `stat` (e.g. `"10K+ Downloads"`), `meta`, `tags`.
      Only add a `stat` you can see on the real Play listing.
-4. If the number of live apps changed, update the "apps and games live on Google Play" count in `index.html`.
-5. Commit and push. GitHub Pages updates in about a minute.
+3. Run `python tools/build.py`. It makes the small screenshot thumbnails, picks each card's
+   colour from its icon, and updates the app count everywhere on the page.
+
+To remove an app, delete its entry from `data/apps.json` and its folder, then build.
 
 To convert a PNG/JPG to WebP you can use https://squoosh.app (free, runs in the browser).

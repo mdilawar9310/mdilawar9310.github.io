@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "bubblora",
+    "name": "Bubblora — Bubble Shooter",
+    "package": "com.dilawarzaman.bubblora",
+    "type": "game",
+    "tag": "Casual / Puzzle game",
+    "featured": true,
+    "stat": "10K+ Downloads",
+    "description": "A colorful bubble shooter with a level map (worlds like \"Cloud Garden\"), star ratings per level, score targets, limited shots, special bubbles and sound settings. Grew past 10,000 installs on Google Play.",
+    "meta": "Android · Google Play · Rated Everyone (3+)",
+    "tags": ["Android", "Game", "Bubble Shooter", "Google Play", "Published"],
+    "shots": 3
+  },
+  {
+    "slug": "scanmate",
+    "name": "ScanMate",
+    "package": "com.scanmate.ai",
+    "type": "tool",
+    "tag": "Utility",
+    "description": "Offline document scanner with edge detection, filters and multi-page documents. No ads.",
+    "shots": 3
+  },
+  {
+    "slug": "tilt-maze",
+    "name": "Tilt Maze: Roll the Ball",
+    "package": "com.dilawarzaman.tiltmaze",
+    "type": "game",
+    "tag": "Puzzle game",
+    "description": "Tilt to roll a steel ball through 120 maze levels in 6 worlds. Offline, no ads.",
+    "shots": 3
+  },
+  {
+    "slug": "safescan",
+    "name": "SafeScan",
+    "package": "com.dilawarzaman.safescan",
+    "type": "tool",
+    "tag": "Utility",
+    "description": "Private document scanner. PDF, text and signatures, fully offline on your phone.",
+    "shots": 3
+  },
+  {
+    "slug": "brick-breaker",
+    "name": "Brick Breaker",
+    "package": "com.dilawarzaman.brickbreaker",
+    "type": "game",
+    "tag": "Arcade game",
+    "description": "Smash bricks across 150 levels, 6 worlds and 3 modes. No ads, fully offline.",
+    "shots": 3
+  },
+  {
+    "slug": "prism-harbor",
+    "name": "Prism Harbor",
+    "package": "com.dilawar.prismharbor",
+    "type": "game",
+    "tag": "Puzzle game",
+    "description": "Drag jewel blocks, clear lines and relax. An offline block puzzle with no ads.",
+    "shots": 3
+  },
+  {
+    "slug": "rolling-ball-runner",
+    "name": "Rolling Ball Runner",
+    "package": "com.dilawarzaman.rollingballrunner",
+    "type": "game",
+    "tag": "Runner game",
+    "description": "Roll, dodge and collect coins on a sunny flower road. Fully offline, no ads.",
+    "shots": 3
+  },
+  {
+    "slug": "wildroot-run",
+    "name": "Wildroot Run",
+    "package": "com.dilawarzaman.wildrootrun",
+    "type": "game",
+    "tag": "Runner game",
+    "description": "Leap roots, slide under boughs and outrun the Thornback. Offline, no ads.",
+    "shots": 3
+  }
+]
