@@ -14,6 +14,15 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mdilawar9310.github.io/"
 PLAY = "https://play.google.com/store/apps/details?id="
+# Search terms for the meta keywords tag and the WebSite JSON-LD. Google ignores the meta tag;
+# the title, description, headings and page text carry the real weight.
+KEYWORDS = (
+    "android developer, android app developer, app developer, mobile app developer, app development, "
+    "android app development, mobile app development, android game developer, game developer, "
+    "freelance android developer, hire android developer, hire app developer, android developer in Pakistan, "
+    "app developer in Pakistan, Kotlin developer, Java android developer, Flutter developer, Jetpack Compose, "
+    "Android Studio, Google Play publishing, Dilawar Zaman"
+)
 WHATSAPP = "https://wa.me/923321709310?text=" + "Hi%20Dilawar%2C%20I%27d%20like%20a%20quote%20for%20an%20Android%20app."
 
 esc = html.escape
@@ -95,14 +104,14 @@ def faq_items(page):
     return [(strip(q), strip(a)) for q, a in items]
 
 
-def json_ld(apps, faqs, today):
+def json_ld(apps, faqs, modified):
     person = SITE + "#person"
     graph = [
         {
             "@type": "Person", "@id": person, "name": "Dilawar Zaman",
-            "givenName": "Dilawar", "familyName": "Zaman",
-            "jobTitle": "Android App Developer",
-            "description": "Freelance Android app developer and game developer in Pakistan who builds native apps and games in Kotlin and Java and publishes them on Google Play for clients worldwide.",
+            "givenName": "Dilawar", "familyName": "Zaman", "alternateName": "Muhammad Dilawar Zaman",
+            "jobTitle": ["Android App Developer", "Mobile App Developer", "Android Game Developer"],
+            "description": "Freelance Android app developer, mobile app developer and game developer in Pakistan who builds native apps and games in Kotlin and Java, and Flutter apps, and publishes them on Google Play for clients worldwide.",
             "url": SITE, "image": SITE + "assets/img/dilawar-zaman.webp",
             "email": "mailto:mdilawar9310@gmail.com",
             "address": {"@type": "PostalAddress", "addressCountry": "PK"},
@@ -110,17 +119,24 @@ def json_ld(apps, faqs, today):
             "hasOccupation": {
                 "@type": "Occupation", "name": "Android App Developer",
                 "occupationLocation": {"@type": "Country", "name": "Pakistan"},
-                "skills": "Kotlin, Java, Jetpack Compose, Flutter, Android Studio, Google Play Console",
+                "skills": "Android app development, mobile app development, Android game development, Kotlin, Java, Jetpack Compose, Flutter, Android Studio, Google Play Console",
             },
             "worksFor": {"@type": "Organization", "name": "Fixpertify"},
-            "knowsAbout": ["Android app development", "Android game development", "Kotlin", "Java", "Jetpack Compose", "Flutter", "Google Play Console", "Shopify"],
+            "knowsAbout": [
+                "Android development", "Android app development", "Mobile app development", "App development",
+                "Android game development", "Kotlin", "Java", "Jetpack Compose", "Flutter", "Android Studio",
+                "Google Play Console", "Google Play publishing", "HTML", "CSS", "JavaScript", "Shopify",
+            ],
             "sameAs": ["https://www.linkedin.com/in/dilawar-zaman-55824b272", "https://www.fiverr.com/s/2ppvqVe", "https://github.com/mdilawar9310"],
         },
-        {"@type": "WebSite", "@id": SITE + "#website", "name": "Dilawar Zaman, Android App Developer", "url": SITE, "inLanguage": "en", "author": {"@id": person}},
+        {
+            "@type": "WebSite", "@id": SITE + "#website", "name": "Dilawar Zaman, Android App Developer", "url": SITE,
+            "inLanguage": "en", "author": {"@id": person}, "keywords": KEYWORDS,
+        },
         {
             "@type": "ProfilePage", "@id": SITE + "#profile", "url": SITE,
-            "name": "Dilawar Zaman | Android App Developer in Pakistan for Hire",
-            "dateModified": today, "isPartOf": {"@id": SITE + "#website"}, "mainEntity": {"@id": person},
+            "name": "Dilawar Zaman | Android & Mobile App Developer in Pakistan",
+            "dateModified": modified, "isPartOf": {"@id": SITE + "#website"}, "mainEntity": {"@id": person},
         },
         {
             "@type": "ProfessionalService", "@id": SITE + "#service",
@@ -128,7 +144,7 @@ def json_ld(apps, faqs, today):
             "image": SITE + "assets/img/og-image.png", "founder": {"@id": person},
             "address": {"@type": "PostalAddress", "addressCountry": "PK"},
             "areaServed": "Worldwide",
-            "serviceType": ["Android app development", "Android game development", "Android bug fixing", "Target API updates", "Google Play publishing"],
+            "serviceType": ["Android app development", "Mobile app development", "Android game development", "Flutter app development", "Android bug fixing", "Target API updates", "Google Play publishing"],
         },
         {
             "@type": "ItemList", "name": "Android apps and games by Dilawar Zaman",
@@ -165,6 +181,8 @@ def minify_css(css):
 
 def main():
     today = datetime.date.today().isoformat()
+    # Google wants a full date-time with a time zone for dateModified (Pakistan time, UTC+5).
+    modified = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5))).replace(microsecond=0).isoformat()
     apps = json.loads((ROOT / "data/apps.json").read_text(encoding="utf-8"))
     page = (ROOT / "src/index.html").read_text(encoding="utf-8")
     css = minify_css((ROOT / "src/styles.css").read_text(encoding="utf-8"))
@@ -176,9 +194,10 @@ def main():
         .replace("{{APPS}}", cards)
         .replace("{{APP_COUNT}}", str(len(apps)))
         .replace("{{WHATSAPP}}", WHATSAPP)
+        .replace("{{KEYWORDS}}", esc(KEYWORDS))
         .replace("{{YEAR}}", today[:4])
     )
-    out = out.replace("{{JSONLD}}", json_ld(apps, faq_items(out), today))
+    out = out.replace("{{JSONLD}}", json_ld(apps, faq_items(out), modified))
     leftover = re.findall(r"\{\{\w+\}\}", out)
     if leftover:
         raise SystemExit(f"Unfilled placeholders: {leftover}")
