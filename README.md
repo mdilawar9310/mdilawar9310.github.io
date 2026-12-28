@@ -48,3 +48,8 @@ To convert a PNG/JPG to WebP you can use https://squoosh.app (free, runs in the 
 - Prices, names and texts: `data/products.json` (`usd` and `pkr`). Run `python tools/build.py` after a change, then push.
 - Page layouts: `tools/shop.py`. Cart, currency and custom project form: `assets/js/store.js`.
 - `demo/` holds the limited demo versions only. Never add the full versions to this public repository.
+
+## Games for sale
+
+- Names, prices and texts: `data/games.json`. Set `sale` to `true` to show Add to cart, or `false` to show an "Ask about this game" button. Then run `python tools/build.py` and push.
+- `games/apk/` holds test versions with their own `.debug` package names. Never add release bundles, keystores or source code here.

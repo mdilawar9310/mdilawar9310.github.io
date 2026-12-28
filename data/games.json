@@ -1,0 +1,287 @@
+[
+ {
+  "slug": "stackrise",
+  "kind": "game",
+  "name": "Stackrise",
+  "type": "Arcade",
+  "sale": false,
+  "usd": 99,
+  "pkr": 25000,
+  "description": "Tap to drop blocks and build the tallest tower. Perfect drops in a row make the block grow back.",
+  "facts": [
+   "Endless play",
+   "One tap"
+  ],
+  "mb": 0.2
+ },
+ {
+  "slug": "dotlink",
+  "kind": "game",
+  "name": "Dotlink",
+  "type": "Puzzle",
+  "sale": false,
+  "usd": 149,
+  "pkr": 40000,
+  "description": "Connect matching dots and fill the whole board. Every puzzle has exactly one solution.",
+  "facts": [
+   "100 levels",
+   "Color-blind symbols"
+  ],
+  "mb": 0.2
+ },
+ {
+  "slug": "brickfall",
+  "kind": "game",
+  "name": "Brickfall",
+  "type": "Arcade",
+  "sale": false,
+  "usd": 129,
+  "pkr": 35000,
+  "description": "Smash neon bricks with the ball, catch power-ups and clear every level.",
+  "facts": [
+   "30 levels",
+   "4 power-ups"
+  ],
+  "mb": 0.2
+ },
+ {
+  "slug": "hopsy",
+  "kind": "game",
+  "name": "Hopsy",
+  "type": "Arcade",
+  "sale": false,
+  "usd": 129,
+  "pkr": 35000,
+  "description": "Help a round little bunny hop up into the sky, collect carrots and unlock skins.",
+  "facts": [
+   "Endless play",
+   "Skins"
+  ],
+  "mb": 0.3
+ },
+ {
+  "slug": "numgrid",
+  "kind": "game",
+  "name": "Numgrid",
+  "type": "Puzzle",
+  "sale": false,
+  "usd": 99,
+  "pkr": 25000,
+  "description": "A calm swipe-and-merge number puzzle with undo and saved games.",
+  "facts": [
+   "3 board sizes",
+   "Dark theme"
+  ],
+  "mb": 0.2
+ },
+ {
+  "slug": "minefield-logic",
+  "kind": "game",
+  "name": "Minefield Logic",
+  "type": "Puzzle",
+  "sale": false,
+  "usd": 129,
+  "pkr": 35000,
+  "description": "A number logic puzzle where every board can be solved without guessing.",
+  "facts": [
+   "3 difficulties",
+   "Safe hints"
+  ],
+  "mb": 0.2
+ },
+ {
+  "slug": "pipeflow",
+  "kind": "game",
+  "name": "Pipeflow",
+  "type": "Puzzle",
+  "sale": false,
+  "usd": 149,
+  "pkr": 40000,
+  "description": "Turn the pipes and guide the water to every flower, from 4x4 to 8x8 boards.",
+  "facts": [
+   "100 levels",
+   "Dark theme"
+  ],
+  "mb": 0.2
+ },
+ {
+  "slug": "colorsort-tubes",
+  "kind": "game",
+  "name": "Colorsort Tubes",
+  "type": "Puzzle",
+  "sale": false,
+  "usd": 149,
+  "pkr": 40000,
+  "description": "Pour coloured liquids from tube to tube until every tube holds one colour.",
+  "facts": [
+   "100 levels",
+   "Color-blind symbols"
+  ],
+  "mb": 0.3
+ },
+ {
+  "slug": "peglock",
+  "kind": "game",
+  "name": "Peglock",
+  "type": "Puzzle",
+  "sale": false,
+  "usd": 149,
+  "pkr": 40000,
+  "description": "Jump pegs, clear the board and finish with one peg, on square and triangle boards.",
+  "facts": [
+   "100 levels",
+   "Dark theme"
+  ],
+  "mb": 0.6
+ },
+ {
+  "slug": "skyglide",
+  "kind": "game",
+  "name": "Skyglide",
+  "type": "Arcade",
+  "sale": false,
+  "usd": 129,
+  "pkr": 35000,
+  "description": "Hold to rise, release to glide. A calm paper glider flight through the clouds.",
+  "facts": [
+   "Endless play",
+   "Different gliders"
+  ],
+  "mb": 0.4
+ },
+ {
+  "slug": "wordnest",
+  "kind": "game",
+  "name": "Wordnest",
+  "type": "Word",
+  "sale": false,
+  "usd": 149,
+  "pkr": 40000,
+  "description": "Find hidden theme words in calm, cozy letter grids, from 7x7 up to 12x12.",
+  "facts": [
+   "120 levels",
+   "40+ themes"
+  ],
+  "mb": 0.4
+ },
+ {
+  "slug": "sudokra",
+  "kind": "game",
+  "name": "Sudokra",
+  "type": "Puzzle",
+  "sale": true,
+  "usd": 129,
+  "pkr": 35000,
+  "description": "Classic Sudoku with pencil notes, hints and statistics. New boards are made on the phone.",
+  "facts": [
+   "4 difficulties",
+   "Dark theme"
+  ],
+  "mb": 0.3
+ },
+ {
+  "slug": "tapdash",
+  "kind": "game",
+  "name": "Tapdash",
+  "type": "Arcade",
+  "sale": true,
+  "usd": 129,
+  "pkr": 35000,
+  "description": "Tap to jump, hold to soar. An endless dash where every gap can be cleared.",
+  "facts": [
+   "Endless play",
+   "6 skins"
+  ],
+  "mb": 0.3
+ },
+ {
+  "slug": "mazewick",
+  "kind": "game",
+  "name": "Mazewick",
+  "type": "Puzzle",
+  "sale": true,
+  "usd": 149,
+  "pkr": 40000,
+  "description": "Guide a little flame through candle-lit mazes, by candle light or in relaxed mode.",
+  "facts": [
+   "120 levels",
+   "2 modes"
+  ],
+  "mb": 0.3
+ },
+ {
+  "slug": "orbit-catch",
+  "kind": "game",
+  "name": "Orbit Catch",
+  "type": "Arcade",
+  "sale": true,
+  "usd": 139,
+  "pkr": 38000,
+  "description": "Swing a paddle around a tiny planet, catch falling stars and dodge red meteors.",
+  "facts": [
+   "Endless play",
+   "Combos up to x5"
+  ],
+  "mb": 0.5
+ },
+ {
+  "slug": "slidetile",
+  "kind": "game",
+  "name": "Slidetile",
+  "type": "Puzzle",
+  "sale": true,
+  "usd": 129,
+  "pkr": 35000,
+  "description": "Sliding tile puzzles with numbers or pictures, from a quick 3x3 to a long 6x6.",
+  "facts": [
+   "4 board sizes",
+   "Pictures"
+  ],
+  "mb": 0.3
+ },
+ {
+  "slug": "pongline",
+  "kind": "game",
+  "name": "Pongline",
+  "type": "Arcade",
+  "sale": true,
+  "usd": 129,
+  "pkr": 35000,
+  "description": "A modern paddle duel. Beat the computer, or play a friend on the same phone.",
+  "facts": [
+   "1 or 2 players",
+   "3 difficulties"
+  ],
+  "mb": 0.3
+ },
+ {
+  "slug": "glowseq",
+  "kind": "game",
+  "name": "Glowseq",
+  "type": "Memory",
+  "sale": true,
+  "usd": 129,
+  "pkr": 35000,
+  "description": "Watch the pads glow, then repeat the sequence. The board grows from 4 to 9 pads.",
+  "facts": [
+   "3 modes",
+   "Dark theme"
+  ],
+  "mb": 0.6
+ },
+ {
+  "slug": "hexfill",
+  "kind": "game",
+  "name": "Hexfill",
+  "type": "Puzzle",
+  "sale": true,
+  "usd": 149,
+  "pkr": 40000,
+  "description": "Draw one line through every hexagon. Calm one-stroke puzzles with hints.",
+  "facts": [
+   "150 levels",
+   "Dark theme"
+  ],
+  "mb": 0.4
+ }
+]

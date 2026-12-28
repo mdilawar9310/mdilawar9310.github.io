@@ -4,6 +4,7 @@ Prices, names and texts all live in data/products.json. After changing them, run
 """
 import html
 import json
+from urllib.parse import quote
 
 esc = html.escape
 CARD_SHOT = {"tawabill": "bill", "amladesk": "att", "waqtbook": "cal"}
@@ -21,9 +22,9 @@ def picture(p, shot, alt, lazy=True):
     return f'<img src="/assets/software/{p["slug"]}-{shot}.webp" width="1200" height="703" alt="{esc(alt)}" decoding="async"{" loading=lazy" if lazy else ""}>'
 
 
-def cards(products):
+def cards(products, limit=None):
     out = []
-    for p in products:
+    for p in products[:limit]:
         url = f'/software/{p["slug"]}/'
         out.append(
             f'        <article class="soft-card"><a class="soft-shot" href="{url}">{picture(p, p["shots"][0][0], p["shots"][0][1])}</a>'
@@ -66,7 +67,7 @@ def product_page(p, site, dumps, modified):
       <p class="hero-lead">{esc(p["lead"])}</p>
       <div class="hero-actions"><a class="btn btn-primary" href="#demo">Try the live demo</a><a class="btn btn-ghost" href="#buy">Price: {price(p)}</a></div>
     </section>
-    <section class="section container" id="demo">{head("Live demo", "Use it yourself with sample data. The guided tour shows how it works in five short steps.")}
+    <section class="section container" id="demo">{head("Live demo", "Use it yourself with sample data. The guided tour shows how it works in a few short steps.")}
       <div class="demo-box" data-demo="/demo/{p["slug"]}.html"><div class="demo-cover">{picture(p, p["shots"][0][0], p["shots"][0][1], False)}<div class="demo-start"><a class="btn btn-primary" href="/demo/{p["slug"]}.html?tour" data-start="tour">Start the guided tour</a><a class="btn btn-ghost" href="/demo/{p["slug"]}.html" data-start="">Open the demo</a></div></div></div>
     </section>
     <section class="section container">{head("How it works")}{steps(p["steps"])}</section>
@@ -94,25 +95,65 @@ def product_page(p, site, dumps, modified):
 
 def listing(products, site, dumps, modified):
     nav, crumb = crumbs(site, dumps, ("Home", ""), ("Software", "software/"))
-    body = f"""    <section class="sv-hero">{nav}<h1>Ready-made business software</h1><p class="hero-lead">Three programs that work without internet. Pay once and use them, with no monthly fee.</p></section>
+    body = f"""    <section class="sv-hero">{nav}<h1>Ready-made business software</h1><p class="hero-lead">{len(products)} programs that work without internet. Pay once and use them, with no monthly fee.</p></section>
     <section class="section container">{SWITCH}<div class="soft-grid">
 {cards(products)}
       </div></section>
     <section class="section container">{head("How buying works")}{steps([["Try the demo", "Use it with sample data for as long as you like."], ["Add to cart", "Choose the software and how many computers."], ["Send the order", "The cart writes the WhatsApp message for you."], ["Get the software", "We agree on payment, then I send the files and the setup guide."]])}{CUSTOM}</section>
 """
-    title, desc = "Business Software: Billing, HR, Appointments | Dilawar Zaman", "Ready-made offline software for restaurants, HR and appointments. One-time price, no monthly fee, with a live demo for each. Order on WhatsApp."
+    title, desc = "Offline Business Software, Pay Once | Dilawar Zaman", "Ready-made offline software for shops, restaurants, schools, gyms, clinics and HR. One-time price, no monthly fee, with a live demo for each."
     ld = dumps([{"@type": "ItemList", "name": "Ready-made business software", "itemListElement": [{"@type": "ListItem", "position": i, "url": f'{site}software/{p["slug"]}/', "name": p["name"]} for i, p in enumerate(products, 1)]}, crumb])
-    return dict(title=title, desc=desc, keywords="billing software, HR software, appointment software, offline business software, software developer in Pakistan", ld=ld, body=body)
+    return dict(title=title, desc=desc, keywords="billing software, POS software, school software, gym software, HR software, invoice software, offline business software, software developer in Pakistan", ld=ld, body=body)
+
+
+WA = "https://wa.me/923321709310?text="
+
+
+def game_card(g):
+    base = f'/assets/games/{g["slug"]}/'
+    shots = "".join(f'<img src="{base}{i}.webp" width="432" height="768" loading="lazy" decoding="async" alt="{esc(g["name"])} screenshot {i}">' for i in (1, 2, 3))
+    ask = WA + quote(f"Hi Dilawar, is the game {g['name']} still available? I want to publish it on my Google Play account.")
+    buy = add_button(g) if g["sale"] else f'<a class="btn btn-primary btn-sm" href="{esc(ask)}" target="_blank" rel="noopener">Ask about this game</a>'
+    return (f'        <article class="game-card" id="{g["slug"]}" data-type="{g["type"]}"><div class="game-top"><img src="{base}icon.webp" width="72" height="72" loading="lazy" alt=""><div><h2>{esc(g["name"])}</h2><p>{g["type"]}. {esc(", ".join(g["facts"]))}</p></div></div>'
+            f'<p class="game-desc">{esc(g["description"])}</p><div class="game-shots">{shots}</div>'
+            f'<p class="soft-price">{price(g)} <small>one-time</small></p><div class="soft-actions">{buy}<a class="btn btn-ghost btn-sm" href="/games/apk/{g["slug"]}-demo.apk" download>Test on Android</a></div></article>')
+
+
+def game_strip(games):
+    return "".join(f'<a href="/games/#{g["slug"]}"><img src="/assets/games/{g["slug"]}/icon.webp" width="96" height="96" loading="lazy" decoding="async" alt="{esc(g["name"])}"><span>{esc(g["name"])}</span></a>' for g in games)
+
+
+def games_page(games, site, dumps, modified):
+    nav, crumb = crumbs(site, dumps, ("Home", ""), ("Games", "games/"))
+    types = sorted({g["type"] for g in games}, key=lambda t: -sum(g["type"] == t for g in games))
+    filters = '<div class="filters" role="group" aria-label="Filter games">' + "".join(f'<button type="button" class="filter{" is-active" if t == "All" else ""}" data-gf="{t}" aria-pressed="{str(t == "All").lower()}">{t}</button>' for t in ["All"] + types) + "</div>"
+    faq = [("Is my game approved by Google for sure?", "Nobody can promise that. Google reviews every app and decides."),
+           ("Do I need my own Play Console account?", "Yes. You publish the game yourself on your own account, so it belongs to you. New personal accounts must first run a closed test with at least 12 testers for 14 days."),
+           ("Is the test version the same as the game I get?", "It is the same game with a different package name, so you can install it next to the final one. Android asks for permission because it doesn't come from the Play Store."),
+           ("Can you add ads or change the design?", "Yes. The games have no ads now. Tell me what you want to change and I will reply with a price.")]
+    body = f"""    <section class="sv-hero">{nav}<h1>Android games ready to publish</h1><p class="hero-lead">{len(games)} finished games for your own Google Play account. Test one on your phone, then order it.</p></section>
+    <section class="section container"><div class="game-bar">{filters}{SWITCH}</div><div class="game-grid">
+{chr(10).join(game_card(g) for g in games)}
+      </div></section>
+    <section class="section container">{head("What you get")}{grid([["The release file", "A signed app bundle (AAB) with its own package name, version 1.0, for target API 36."], ["Source code and key", "The full project and the upload key, so any developer can update it later."], ["Store listing", "Icon, feature graphic, phone and tablet screenshots, and the listing text."], ["No ads, works offline", "The games ask for no permissions and collect no data."]])}</section>
+    <section class="section container">{head("How buying works")}{steps([["Test it", "Install the test version on an Android phone."], ["Order", "Add it to the cart or ask me on WhatsApp."], ["Agree and pay", "We agree on payment and any changes first."], ["Publish", "You upload it to your own Play Console account."]])}</section>
+    <section class="section container">{head("Common questions")}<div class="faq-list">{"".join(f'<details class="faq-item"><summary>{esc(a)}</summary><p>{esc(b)}</p></details>' for a, b in faq)}</div>
+      <div class="cta-band"><div><h3>Want your own game idea built?</h3><p>Tell me about it in a few short steps and I'll reply with a price.</p></div><a class="btn btn-primary" href="/custom-project/">Start a custom project</a></div></section>
+"""
+    ld = dumps([{"@type": "ItemList", "name": "Android games ready to publish", "itemListElement": [{"@type": "ListItem", "position": i, "url": f'{site}games/#{g["slug"]}', "name": g["name"]} for i, g in enumerate(games, 1)]}, crumb,
+                {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]}])
+    return dict(title="Ready-Made Android Games for Sale | Dilawar Zaman", desc=f"{len(games)} finished offline Android games for your own Google Play account, with source code and store listing. Test each one on your phone first.",
+                keywords="android games for sale, ready made android games, buy android game source code, ready to publish android games, game source code", ld=ld, body=body)
 
 
 def cart(products, site, dumps):
     nav, crumb = crumbs(site, dumps, ("Home", ""), ("Cart", "cart/"))
     keep = ("slug", "kind", "name", "nav", "usd", "pkr", "color")
-    catalog = json.dumps([{k: p[k] for k in keep} for p in products], ensure_ascii=False).replace("<", "\\u003c")
+    catalog = json.dumps([{k: p[k] for k in keep if k in p} for p in products], ensure_ascii=False).replace("<", "\\u003c")
     body = f"""    <section class="sv-hero">{nav}<h1>Your cart</h1></section>
     <section class="section container cart-page"><script type="application/json" id="catalog">{catalog}</script>
       <noscript><p>The cart needs JavaScript. You can also message me on WhatsApp at +92 332 1709310.</p></noscript>
-      <div id="cart-empty" hidden><p class="hero-lead">Your cart is empty.</p><p><a class="btn btn-primary" href="/software/">See the software</a></p></div>
+      <div id="cart-empty" hidden><p class="hero-lead">Your cart is empty.</p><p><a class="btn btn-primary" href="/software/">See the software</a> <a class="btn btn-ghost" href="/games/">See the games</a></p></div>
       <div id="cart-full" class="cart-grid" hidden><div>{SWITCH}<ul class="cart-list" id="cart-list"></ul><p class="cart-total">Total <strong id="cart-total"></strong></p></div>
         <form class="quote-form" id="order-form" novalidate><h2>Send your order</h2>
           <div class="field"><label for="o-name">Your name</label><input id="o-name" name="name" autocomplete="name" maxlength="80" required></div>
@@ -123,7 +164,7 @@ def cart(products, site, dumps):
           <p class="form-note">No payment is taken here. The order opens in WhatsApp or your email app, ready to send. I'll reply with the payment details.</p></form></div>
     </section>
 """
-    return dict(title="Your Cart | Dilawar Zaman", desc="Review the software in your cart and send the order on WhatsApp.", keywords="cart", ld=dumps([crumb]), body=body, robots="noindex, follow")
+    return dict(title="Your Cart | Dilawar Zaman", desc="Review the software and games in your cart and send the order on WhatsApp.", keywords="cart", ld=dumps([crumb]), body=body, robots="noindex, follow")
 
 
 def radio(name, label, options, hint=""):
@@ -175,8 +216,8 @@ def custom(site, dumps):
                 keywords="custom app development, custom software development, app development quote, hire app developer, game development quote", ld=dumps([crumb]), body=body)
 
 
-def pages(products, site, dumps, modified):
-    out = {"software": listing(products, site, dumps, modified), "cart": cart(products, site, dumps), "custom-project": custom(site, dumps)}
+def pages(products, games, site, dumps, modified):
+    out = {"software": listing(products, site, dumps, modified), "games": games_page(games, site, dumps, modified), "cart": cart(products + [g for g in games if g["sale"]], site, dumps), "custom-project": custom(site, dumps)}
     for p in products:
         out[f'software/{p["slug"]}'] = product_page(p, site, dumps, modified)
     return out

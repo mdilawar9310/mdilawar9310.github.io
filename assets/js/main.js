@@ -50,7 +50,7 @@
 
   // ---- App filters ----
   var grid = document.getElementById("apps-grid");
-  var filters = document.querySelectorAll(".filter");
+  var filters = document.querySelectorAll(".filter[data-filter]");
   filters.forEach(function (f) {
     f.addEventListener("click", function () {
       var type = f.getAttribute("data-filter");

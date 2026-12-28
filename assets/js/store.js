@@ -34,7 +34,7 @@
   function setQty(slug, n) { var c = getCart(); if (n > 0) c[slug] = Math.min(20, n); else delete c[slug]; write("cart", c); showCount(); drawCart(); }
 
   var catalog = $("#catalog") ? JSON.parse($("#catalog").textContent) : null;
-  function lines() { var c = getCart(); return catalog.filter(function (p) { return c[p.slug]; }).map(function (p) { return { p: p, n: +c[p.slug] || 1 }; }); }
+  function lines() { var c = getCart(); return catalog.filter(function (p) { return c[p.slug]; }).map(function (p) { return { p: p, n: p.kind === "game" ? 1 : +c[p.slug] || 1 }; }); }
   function total(l) { return l.reduce(function (t, x) { return { usd: t.usd + x.p.usd * x.n, pkr: t.pkr + x.p.pkr * x.n }; }, { usd: 0, pkr: 0 }); }
   function times(p, n) { return { usd: p.usd * n, pkr: p.pkr * n }; }
   function drawCart() {
@@ -44,20 +44,25 @@
     $("#cart-full").hidden = !l.length;
     // Names come from data/products.json, not from visitors.
     $("#cart-list").innerHTML = l.map(function (x) {
-      return '<li><i style="background:' + x.p.color + '"></i><div><a href="/software/' + x.p.slug + '/">' + x.p.name + "</a><p>" + x.p.nav + "</p>" +
+      var game = x.p.kind === "game";
+      return "<li>" + (game ? '<img src="/assets/games/' + x.p.slug + '/icon.webp" width="44" height="44" alt="">' : '<i style="background:' + x.p.color + '"></i>') +
+        '<div><a href="/' + (game ? "games/#" + x.p.slug : "software/" + x.p.slug + "/") + '">' + x.p.name + "</a><p>" + (game ? "Android game" : x.p.nav) + "</p>" +
         '<button type="button" class="link" data-qty="0" data-slug="' + x.p.slug + '">Remove</button></div>' +
-        '<div class="qty"><button type="button" data-qty="' + (x.n - 1) + '" data-slug="' + x.p.slug + '" aria-label="One less ' + x.p.name + '">−</button><span>' + x.n + (x.n === 1 ? " computer" : " computers") +
-        '</span><button type="button" data-qty="' + (x.n + 1) + '" data-slug="' + x.p.slug + '" aria-label="One more ' + x.p.name + '">+</button></div><strong>' + money(times(x.p, x.n)) + "</strong></li>";
+        (game ? '<div class="qty"><span>1 game</span></div>' : '<div class="qty"><button type="button" data-qty="' + (x.n - 1) + '" data-slug="' + x.p.slug + '" aria-label="One less ' + x.p.name + '">−</button><span>' + x.n + (x.n === 1 ? " computer" : " computers") +
+        '</span><button type="button" data-qty="' + (x.n + 1) + '" data-slug="' + x.p.slug + '" aria-label="One more ' + x.p.name + '">+</button></div>') + "<strong>" + money(times(x.p, x.n)) + "</strong></li>";
     }).join("");
     $("#cart-total").textContent = money(total(l));
   }
 
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-add],[data-cur],[data-qty],[data-start]");
+    var t = e.target.closest("[data-add],[data-cur],[data-qty],[data-start],[data-gf]");
     if (!t) return;
     if (t.dataset.add) {
       if (getCart()[t.dataset.add]) { location.href = "/cart/"; return; }
       setQty(t.dataset.add, 1);
+    } else if (t.dataset.gf) {
+      $$("[data-gf]").forEach(function (b) { b.classList.toggle("is-active", b === t); b.setAttribute("aria-pressed", String(b === t)); });
+      $$(".game-card").forEach(function (c) { c.hidden = t.dataset.gf !== "All" && c.dataset.type !== t.dataset.gf; });
     } else if (t.dataset.cur) { cur = t.dataset.cur; write("cur", cur); showPrices(); }
     else if (t.dataset.qty) setQty(t.dataset.slug, +t.dataset.qty);
     else if (window.innerWidth >= 900) { // phones open the demo as its own full page
@@ -80,9 +85,9 @@
     el.name.setAttribute("aria-invalid", String(!name));
     $(".form-error", order).hidden = !!name;
     if (!name) { el.name.focus(); return; }
-    var text = "Hi Dilawar, I want to order:\n\n" + l.map(function (x) { return "- " + x.p.name + " x " + x.n + ": " + money(times(x.p, x.n)); }).join("\n") +
+    var text = "Hi Dilawar, I want to order:\n\n" + l.map(function (x) { return "- " + x.p.name + (x.p.kind === "game" ? " (Android game)" : " x " + x.n) + ": " + money(times(x.p, x.n)); }).join("\n") +
       "\n\nTotal: " + money(total(l)) + "\nName: " + name + (el.biz.value.trim() ? "\nBusiness: " + el.biz.value.trim() : "") + (el.note.value.trim() ? "\n\n" + el.note.value.trim() : "");
-    send((e.submitter && e.submitter.value) || "whatsapp", "Software order", text);
+    send((e.submitter && e.submitter.value) || "whatsapp", "Order", text);
   });
 
   // ---- Custom project form ----

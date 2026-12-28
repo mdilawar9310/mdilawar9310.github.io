@@ -300,6 +300,7 @@ def main():
     apps = json.loads((ROOT / "data/apps.json").read_text(encoding="utf-8"))
     services = json.loads((ROOT / "data/services.json").read_text(encoding="utf-8"))
     products = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
+    games = json.loads((ROOT / "data/games.json").read_text(encoding="utf-8"))
     page = (ROOT / "src/index.html").read_text(encoding="utf-8")
     css = minify_css((ROOT / "src/styles.css").read_text(encoding="utf-8"))
     css = css.replace("../fonts/", "assets/fonts/")  # path is now relative to index.html
@@ -311,7 +312,10 @@ def main():
         .replace("{{APP_COUNT}}", str(len(apps)))
         .replace("{{WHATSAPP}}", WHATSAPP)
         .replace("{{KEYWORDS}}", esc(KEYWORDS))
-        .replace("{{PRODUCTS}}", shop.cards(products))
+        .replace("{{PRODUCTS}}", shop.cards(products, 6))
+        .replace("{{PRODUCT_COUNT}}", str(len(products)))
+        .replace("{{GAME_COUNT}}", str(len(games)))
+        .replace("{{GAMES}}", shop.game_strip(games))
         .replace("{{YEAR}}", today[:4])
         .replace("{{SERVICE_LINKS}}", "\n".join(f'          <li><a href="/services/{v["slug"]}/">{esc(v["nav"])}</a></li>' for v in services))
     )
@@ -326,7 +330,7 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(version_scripts(service_page(v, services, apps, out, css, modified)), encoding="utf-8", newline="\n")
 
-    shop_pages = shop.pages(products, SITE, dumps_ld, modified)
+    shop_pages = shop.pages(products, games, SITE, dumps_ld, modified)
     for path, meta in shop_pages.items():
         d = ROOT / path
         d.mkdir(parents=True, exist_ok=True)
