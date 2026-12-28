@@ -254,7 +254,7 @@ def service_page(sv, services, apps, home, css, modified):
     related = "".join(f'<li><a href="/services/{o["slug"]}/">{esc(o["nav"])}</a></li>' for o in services if o is not sv)
     ld = dumps_ld([
         {"@type": "Service", "@id": url + "#service", "name": sv["h1"], "serviceType": sv["nav"], "description": sv["description"], "url": url,
-         "areaServed": "Worldwide", "provider": {"@type": "Person", "@id": SITE + "#person", "name": "Dilawar Zaman", "url": SITE,
+         "areaServed": [{"@type": "City", "name": sv["area"]}, {"@type": "Country", "name": "Pakistan"}] if sv.get("area") else "Worldwide", "provider": {"@type": "Person", "@id": SITE + "#person", "name": "Dilawar Zaman", "url": SITE,
                                                   "jobTitle": "Android App Developer", "image": SITE + "assets/img/dilawar-zaman.webp"}},
         {"@type": "WebPage", "@id": url, "url": url, "name": sv["title"], "description": sv["description"], "inLanguage": "en",
          "dateModified": modified, "isPartOf": {"@id": SITE + "#website"}, "about": {"@id": url + "#service"}},
