@@ -4,6 +4,7 @@ Run from anywhere:  python tools/build.py
 Needs Pillow (pip install pillow) to pick each app card's colour from its icon.
 """
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -198,6 +199,9 @@ def main():
         .replace("{{YEAR}}", today[:4])
     )
     out = out.replace("{{JSONLD}}", json_ld(apps, faq_items(out), modified))
+    # Version each script by its content, so browsers never mix a new page with an old cached script.
+    out = re.sub(r'src="(assets/js/[\w.-]+\.js)"',
+                 lambda m: f'src="{m[1]}?v={hashlib.sha256((ROOT / m[1]).read_bytes()).hexdigest()[:8]}"', out)
     leftover = re.findall(r"\{\{\w+\}\}", out)
     if leftover:
         raise SystemExit(f"Unfilled placeholders: {leftover}")

@@ -764,3 +764,4 @@ p { margin: 0; }
   .why-no { font-size: 2rem; }
   .motion .why-card p { font-size: 1rem; }
 }
+@media (min-width: 481px) and (max-width: 820px) { .motion .why-card { height: 226px; } }
