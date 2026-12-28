@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "tawabill", "kind": "software", "name": "TawaBill", "color": "#d9480f",
+    "nav": "Restaurant billing software", "for": "Restaurants, cafes, fast food",
+    "usd": 99, "pkr": 25000,
+    "title": "Restaurant Billing Software, One-Time Price | TawaBill",
+    "description": "Offline billing software for restaurants, cafes and food points. Receipts, kitchen slips, tables, delivery and sales reports. Pay once. Try the live demo.",
+    "keywords": "restaurant billing software, food point billing software, restaurant POS software, cafe billing software, offline POS, billing software in Pakistan",
+    "h1": "Restaurant billing software for food points",
+    "lead": "TawaBill takes the order, prints the kitchen slip and the receipt, and shows you what you sold today. It works without internet and you pay for it once.",
+    "card": "Take orders, print receipts and kitchen slips, and see your daily sales. Works without internet.",
+    "shots": [["bill", "Taking an order in TawaBill"], ["orders", "The list of orders and payments"], ["rep", "Sales report with best sellers"]],
+    "features": [
+      ["Fast billing", "Tap items, choose sizes, add notes such as less spicy. Search by name or short code."],
+      ["Dine-in, takeaway, delivery", "Table numbers, customer details and delivery charges, with open orders waiting on one screen."],
+      ["Receipts and kitchen slips", "Made for 80 mm and 58 mm receipt paper. Items added later print on a new slip by themselves."],
+      ["Discount, tax and service", "Percent or fixed discounts, your own tax rate and a dine-in service charge."],
+      ["Sales and expenses", "Sales, average bill, best sellers, payment types and what is left after expenses."],
+      ["Owner and staff PIN", "Staff can take orders. Reports, menu and cancelled bills stay with the owner."]
+    ],
+    "steps": [["Add your menu", "Enter items, sizes and prices once."], ["Take the order", "Tap the items and send them to the kitchen."], ["Take the payment", "It shows the change and prints the receipt."], ["Check the day", "Open the report and download a backup."]],
+    "limits": ["Runs on one computer. Several counters do not share the same data.", "No FBR invoice connection and no stock tracking.", "Card and wallet payments are recorded, not charged."],
+    "faq": [["Does it need internet?", "No. After setup, billing, printing and reports all work offline."], ["Which printer do I need?", "A receipt printer that is installed on your computer, with 80 mm or 58 mm paper."], ["Can you add FBR, stock or a second counter?", "These are not part of the ready-made version. Send the custom project form and I will check it and reply with a price."]]
+  },
+  {
+    "slug": "amladesk", "kind": "software", "name": "AmlaDesk", "color": "#3b5bdb",
+    "nav": "HR and payroll software", "for": "Offices, shops, factories",
+    "usd": 129, "pkr": 35000,
+    "title": "HR and Payroll Software, One-Time Price | AmlaDesk",
+    "description": "Offline HR software for small companies. Attendance, leave, advances, overtime, payroll and printed payslips. Pay once, no fee per employee. Try the demo.",
+    "keywords": "HR software, payroll software, attendance software, HR software for small business, payslip software, HR software in Pakistan, offline payroll",
+    "h1": "HR and payroll software for small companies",
+    "lead": "AmlaDesk keeps attendance, leave and advances in one place, then works out every salary and prints the payslips. There is no monthly fee per employee.",
+    "card": "Attendance, leave, advances, overtime and salaries, with payslips ready to print. No fee per employee.",
+    "shots": [["att", "Daily attendance in AmlaDesk"], ["pay", "Payroll for the month"], ["home", "Who is present, late or on leave today"]],
+    "features": [
+      ["Quick attendance", "Mark everyone present, then change only the exceptions. Late arrivals are found from the time."],
+      ["Leave and balances", "Approve a request and it goes straight into attendance. Yearly balances are counted for you."],
+      ["Salary calculation", "Absences, half days, late arrivals, overtime, bonuses and other cuts, by rules you choose."],
+      ["Salary advances", "Record an advance and take it back all at once or a fixed amount each month."],
+      ["Payslips", "Print one payslip or the whole company on A4, and export the month to Excel."],
+      ["Locked months", "Make a month final and nobody can change its attendance by accident."]
+    ],
+    "steps": [["Add your staff", "Names, salaries and joining dates."], ["Mark attendance", "About a minute a day for a small team."], ["Review payroll", "Every cut and addition is already counted."], ["Print payslips", "Make the month final and hand them out."]],
+    "limits": ["Runs on one computer, used by the owner or HR person.", "Does not calculate income tax, EOBI or social security. You can enter these amounts by hand.", "No fingerprint machine connection. Attendance is entered on the screen."],
+    "faq": [["Is there a limit on employees?", "No. There is no fee per employee and no set limit."], ["Can I set my own salary rules?", "Yes. You choose the weekly days off, how late arrivals count, the overtime rate and how one day's pay is worked out."], ["Can you connect a fingerprint machine or add tax rules?", "That is custom work. Send the custom project form with your machine model or rules and I will reply with a price."]]
+  },
+  {
+    "slug": "waqtbook", "kind": "software", "name": "WaqtBook", "color": "#0c7489",
+    "nav": "Appointment booking software", "for": "Salons, clinics, tutors",
+    "usd": 79, "pkr": 20000,
+    "title": "Appointment Software with WhatsApp Reminders | WaqtBook",
+    "description": "Appointment software for salons, clinics and tutors. Team calendar, WhatsApp reminders, customer history and income reports. Pay once. Try the live demo.",
+    "keywords": "appointment booking software, salon software, clinic appointment software, WhatsApp appointment reminder, salon software in Pakistan",
+    "h1": "Appointment software with WhatsApp reminders",
+    "lead": "WaqtBook shows the whole day on one screen, stops double bookings and lists tomorrow's customers with a WhatsApp reminder already written.",
+    "card": "A team calendar that stops double bookings, with WhatsApp reminders already written for you to send.",
+    "shots": [["cal", "The day calendar in WaqtBook"], ["rem", "WhatsApp reminders for tomorrow"], ["rep", "Income by service and team member"]],
+    "features": [
+      ["Team calendar", "One column for each person. Press an empty space to book that time."],
+      ["No double bookings", "It warns you when someone is busy or the time is outside working hours."],
+      ["WhatsApp reminders", "One press opens WhatsApp with the customer's name, date and time already written. You press send."],
+      ["Customer history", "Visits, spending, missed appointments and notes such as allergies."],
+      ["Invite back", "See who has not visited for a while and send them a message."],
+      ["Income reports", "Income by service and team member, and how many people did not come."]
+    ],
+    "steps": [["Add services and team", "Prices, minutes and working hours."], ["Book customers", "Returning customers are found by phone number."], ["Send reminders", "Go down tomorrow's list and press WhatsApp."], ["Take payment", "Finish the visit and see it in the report."]],
+    "limits": ["Runs on one computer, for example at the front desk.", "Customers cannot book by themselves online.", "Reminders are sent by you with one press each. Nothing is sent automatically."],
+    "faq": [["Do reminders cost extra?", "No. They open in your own WhatsApp, so there is no message fee from me. Sending needs internet."], ["Can a clinic use it?", "Yes, for appointments. It is not a medical records system, so please do not keep medical files in it."], ["Can you add online booking for customers?", "That needs a server, so it is custom work. Send the custom project form and I will reply with a price."]]
+  }
+]

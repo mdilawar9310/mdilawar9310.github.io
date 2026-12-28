@@ -13,6 +13,8 @@ from pathlib import Path
 
 from PIL import Image
 
+import shop
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mdilawar9310.github.io/"
 PLAY = "https://play.google.com/store/apps/details?id="
@@ -184,14 +186,63 @@ def dumps_ld(graph):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
+def page_shell(title, desc, keywords, url, ld, body, home, css, robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"):
+    """Head, header and footer shared by every page except the home page."""
+    title, desc, image = esc(title), esc(desc), SITE + "assets/img/og-image.png"
+    absolute = lambda h: re.sub(r'(href|src)="(#|assets/)', r'\1="/\2', h)
+    header = absolute(home[home.index('<a class="skip-link"'):home.index('<main id="main">')]).replace('href="/#main"', 'href="#main"')
+    footer = absolute(home[home.index('<footer class="site-footer">'):home.index("<!-- Lightbox -->")])
+    return f"""<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <meta name="keywords" content="{esc(keywords)}">
+  <meta name="author" content="Dilawar Zaman">
+  <meta name="robots" content="{robots}">
+  <link rel="canonical" href="{url}">
+  <meta name="theme-color" content="#0d0f14">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Dilawar Zaman">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{image}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dilawar Zaman, Android App and Game Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:description" content="{desc}">
+  <meta name="twitter:image" content="{image}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try {{ var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); }} catch (e) {{}}</script>
+  <style>{css.replace("assets/fonts/", "/assets/fonts/")}</style>
+  <script type="application/ld+json">{ld}</script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+</head>
+<body>
+  {header}<main id="main">
+{body}  </main>
+  {footer}
+</body>
+</html>
+"""
+
+
 def service_page(sv, services, apps, home, css, modified):
     """One page per service: shares the header and footer of the built home page, with its own text and tags."""
     url = f"{SITE}services/{sv['slug']}/"
     wa = "https://wa.me/923321709310?text=" + urllib.parse.quote(sv["whatsapp"])
-    title, desc = esc(sv["title"]), esc(sv["description"])
-    absolute = lambda h: re.sub(r'(href|src)="(#|assets/)', r'\1="/\2', h)
-    header = absolute(home[home.index('<a class="skip-link"'):home.index('<main id="main">')]).replace('href="/#main"', 'href="#main"')
-    footer = absolute(home[home.index('<footer class="site-footer">'):home.index("<!-- Lightbox -->")])
     cards = lambda rows: "".join(f'<article class="service-card"><h3>{esc(a)}</h3><p>{esc(b)}</p></article>' for a, b in rows)
     steps = "".join(f'<li class="process-step"><span class="step-num">0{i}</span><h3>{esc(a)}</h3><p>{esc(b)}</p></li>' for i, (a, b) in enumerate(sv["steps"], 1))
     faq = "".join(f'<details class="faq-item"><summary>{esc(a)}</summary><p>{esc(b)}</p></details>' for a, b in sv["faq"])
@@ -212,46 +263,7 @@ def service_page(sv, services, apps, home, css, modified):
             {"@type": "ListItem", "position": 2, "name": sv["nav"], "item": url}]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in sv["faq"]]},
     ])
-    return f"""<!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}</title>
-  <meta name="description" content="{desc}">
-  <meta name="keywords" content="{esc(sv['keywords'])}">
-  <meta name="author" content="Dilawar Zaman">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <link rel="canonical" href="{url}">
-  <meta name="theme-color" content="#0d0f14">
-  <meta name="format-detection" content="telephone=no">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:site_name" content="Dilawar Zaman">
-  <meta property="og:title" content="{title}">
-  <meta property="og:description" content="{desc}">
-  <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}assets/img/og-image.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Dilawar Zaman, Android App and Game Developer">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{title}">
-  <meta name="twitter:description" content="{desc}">
-  <meta name="twitter:image" content="{SITE}assets/img/og-image.png">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try {{ var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); }} catch (e) {{}}</script>
-  <style>{css.replace("assets/fonts/", "/assets/fonts/")}</style>
-  <script type="application/ld+json">{ld}</script>
-  <script src="assets/js/main.js" defer></script>
-</head>
-<body>
-  {header}<main id="main">
-    <section class="sv-hero">
+    body = f"""    <section class="sv-hero">
       <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/#services">Services</a></li><li aria-current="page">{esc(sv['nav'])}</li></ol></nav>
       <h1>{esc(sv['h1'])}</h1>
       <p class="hero-lead">{esc(sv['lead'])}</p>
@@ -264,11 +276,8 @@ def service_page(sv, services, apps, home, css, modified):
     <section class="section container"><div class="section-head"><h2>Common questions</h2></div><div class="faq-list">{faq}</div>
       <div class="cta-band"><div><h3>Ready to start?</h3><p>Tell me what you need and I'll reply with a clear plan, timeline and price.</p></div><a class="btn btn-primary" href="/#contact">Get a free quote</a></div></section>
     <section class="section container"><div class="section-head"><h2>Other services</h2></div><ul class="related">{related}</ul></section>
-  </main>
-  {footer}
-</body>
-</html>
 """
+    return page_shell(sv["title"], sv["description"], sv["keywords"], url, ld, body, home, css)
 
 
 def version_scripts(page):
@@ -290,6 +299,7 @@ def main():
     modified = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5))).replace(microsecond=0).isoformat()
     apps = json.loads((ROOT / "data/apps.json").read_text(encoding="utf-8"))
     services = json.loads((ROOT / "data/services.json").read_text(encoding="utf-8"))
+    products = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
     page = (ROOT / "src/index.html").read_text(encoding="utf-8")
     css = minify_css((ROOT / "src/styles.css").read_text(encoding="utf-8"))
     css = css.replace("../fonts/", "assets/fonts/")  # path is now relative to index.html
@@ -301,6 +311,7 @@ def main():
         .replace("{{APP_COUNT}}", str(len(apps)))
         .replace("{{WHATSAPP}}", WHATSAPP)
         .replace("{{KEYWORDS}}", esc(KEYWORDS))
+        .replace("{{PRODUCTS}}", shop.cards(products))
         .replace("{{YEAR}}", today[:4])
         .replace("{{SERVICE_LINKS}}", "\n".join(f'          <li><a href="/services/{v["slug"]}/">{esc(v["nav"])}</a></li>' for v in services))
     )
@@ -315,16 +326,23 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(version_scripts(service_page(v, services, apps, out, css, modified)), encoding="utf-8", newline="\n")
 
+    shop_pages = shop.pages(products, SITE, dumps_ld, modified)
+    for path, meta in shop_pages.items():
+        d = ROOT / path
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(version_scripts(page_shell(url=f"{SITE}{path}/", home=out, css=css, **meta)), encoding="utf-8", newline="\n")
+    indexed = [f"services/{v['slug']}" for v in services] + [p for p, m in shop_pages.items() if "robots" not in m]
+
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
         '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         f"  <url>\n    <loc>{SITE}</loc>\n    <lastmod>{today}</lastmod>\n"
         f"    <image:image>\n      <image:loc>{SITE}assets/img/dilawar-zaman.webp</image:loc>\n    </image:image>\n"
-        "  </url>\n" + "".join(f"  <url>\n    <loc>{SITE}services/{v['slug']}/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n" for v in services) + "</urlset>\n",
+        "  </url>\n" + "".join(f"  <url>\n    <loc>{SITE}{p}/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n" for p in indexed) + "</urlset>\n",
         encoding="utf-8", newline="\n",
     )
-    print(f"Built index.html and {len(services)} service pages: {len(apps)} apps, {len(faq_items(out))} FAQs, {len(out) // 1024} KB")
+    print(f"Built index.html and {len(services)} service pages, {len(shop_pages)} shop pages: {len(apps)} apps, {len(faq_items(out))} FAQs, {len(out) // 1024} KB")
 
 
 if __name__ == "__main__":

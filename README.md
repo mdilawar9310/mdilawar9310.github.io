@@ -42,3 +42,9 @@ Then commit and push. GitHub Pages updates in about a minute.
 To remove an app, delete its entry from `data/apps.json` and its folder, then build.
 
 To convert a PNG/JPG to WebP you can use https://squoosh.app (free, runs in the browser).
+
+## Software shop
+
+- Prices, names and texts: `data/products.json` (`usd` and `pkr`). Run `python tools/build.py` after a change, then push.
+- Page layouts: `tools/shop.py`. Cart, currency and custom project form: `assets/js/store.js`.
+- `demo/` holds the limited demo versions only. Never add the full versions to this public repository.

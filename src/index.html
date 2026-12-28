@@ -51,6 +51,7 @@
   <script type="application/ld+json">{{JSONLD}}</script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,13 +67,16 @@
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#work">Work</a></li>
+        <li><a href="#software">Software</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#why">Why me</a></li>
-        <li><a href="#process">Process</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
       <a class="btn btn-primary btn-sm nav-cta" href="#contact">Get a free quote</a>
+      <a class="cart-link" href="/cart/" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10l2-8H6.2"/><circle cx="9" cy="19.500" r="1.400"/><circle cx="16.500" cy="19.500" r="1.400"/></svg><span class="cart-count" hidden></span>
+      </a>
       <button class="theme-toggle" type="button" aria-label="Switch to light theme">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
@@ -141,6 +145,26 @@
         </div>
         <a class="btn btn-primary" href="#contact">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Get a free quote</a>
+      </div>
+    </section>
+
+    <!-- Ready-made software -->
+    <section class="section container" id="software" aria-labelledby="software-title">
+      <div class="section-head">
+        <p class="eyebrow">Ready-made software</p>
+        <h2 id="software-title">Software for your business, ready today</h2>
+        <p class="section-sub">Pay once, no monthly fee. Try each one in your browser before you buy.</p>
+      </div>
+      <div class="currency" role="group" aria-label="Currency"><button type="button" data-cur="pkr">PKR</button><button type="button" data-cur="usd">USD</button></div>
+      <div class="soft-grid">
+{{PRODUCTS}}
+      </div>
+      <div class="cta-band">
+        <div>
+          <h3>Need something made only for you?</h3>
+          <p>Answer a few questions about your app, game or software and I'll reply with a price.</p>
+        </div>
+        <a class="btn btn-primary" href="/custom-project/">Start a custom project</a>
       </div>
     </section>
 
@@ -412,6 +436,8 @@
         <p class="footer-title">Explore</p>
         <ul>
           <li><a href="#work">Work</a></li>
+          <li><a href="/software/">Software</a></li>
+          <li><a href="/custom-project/">Custom project</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#about">About</a></li>
