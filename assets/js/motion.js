@@ -252,7 +252,7 @@
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var n = e.target; io.unobserve(n); n.classList.add("in");
+        var n = e.target; io.unobserve(n); n.classList.add("in"); drawIcon(n);
         setTimeout(function () { n.classList.remove("rv", "in"); }, 1700);
       });
     }, { rootMargin: "0px 0px -8% 0px" });
@@ -264,8 +264,8 @@
       });
     }
     mark(".section-head > *", "-44px", "0", 3);
-    mark(".service-card", "0", "46px", 3); mark(".why-card", "0", "46px", 2);
-    mark(".skill-group", "50px", "0", 3); mark(".about-text p", "-30px", "0", 3);
+    mark(".service-card", "0", "46px", 3);
+    mark(".skill-group", "50px", "0", 3);
     mark(".timeline-item, .contact-card, .cta-band", "0", "50px"); mark(".faq-item", "0", "26px", 4);
   }
   function ambient() {
@@ -279,5 +279,129 @@
     Object.keys(map).forEach(function (k) { io.observe(k === "#main" ? $(".hero-wrap") : $(k)); });
   }
 
-  safe(portrait); safe(rack); safe(process); safe(reveals); safe(ambient);
+  // Line icons draw themselves when their card appears
+  function drawIcon(card) {
+    $$(".service-icon svg *", card).forEach(function (s, k) {
+      if (!s.getTotalLength) return;
+      var l = s.getTotalLength(); if (!l) return;
+      s.animate([{ strokeDasharray: l, strokeDashoffset: l }, { strokeDasharray: l, strokeDashoffset: 0 }], { duration: 900, delay: 350 + k * 160, easing: "ease-in-out", fill: "backwards" });
+    });
+  }
+
+  // ---- 5. Skills ribbon: scroll speed drives its speed and slant ----
+  function ribbon() {
+    var words = ["Kotlin", "Java", "Jetpack Compose", "Android Games", "Flutter", "Google Play", "Offline-first Apps", "Shopify"];
+    var box = el("div", "ribbon"), row = el("div", "ribbon-row"), set = words.map(function (w) { return "<span>" + w + "</span><span>\u2726</span>"; }).join("");
+    box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 3; i++) row.appendChild(el("div", "ribbon-set", set));
+    box.appendChild(row); $(".hero-wrap").after(box);
+    var x = 0, v = 0, last = scrollY, live = false, dir = -1, w = 0;
+    function size() { w = row.firstChild.offsetWidth; } size();
+    window.addEventListener("resize", size); if (document.fonts) document.fonts.ready.then(size);
+    function tick() {
+      if (!live) return;
+      var y = scrollY, d = clamp(y - last, -90, 90); last = y; v += (d - v) * .12;
+      if (Math.abs(v) > .6) dir = v > 0 ? -1 : 1;
+      x += dir * (.7 + Math.abs(v) * .42);
+      if (w) { while (x <= -w) x += w; while (x > 0) x -= w; }
+      row.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0) skewX(" + clamp(-v * .5, -14, 14).toFixed(2) + "deg)";
+      requestAnimationFrame(tick);
+    }
+    onScreen(box, function (s) { if (s && !live) { live = true; last = scrollY; requestAnimationFrame(tick); } live = s; });
+  }
+
+  // ---- 6. Why me: earlier cards sink back as the next one slides over ----
+  function stack() {
+    var grid = $(".why-grid"), cards = $$(".why-card", grid), live = false;
+    cards.forEach(function (c, i) { c.style.setProperty("--i", i); var n = el("span", "why-no", "0" + (i + 1)); n.setAttribute("aria-hidden", "true"); c.prepend(n); });
+    function tick() {
+      if (!live) return;
+      var r = cards.map(function (c) { return { t: c.getBoundingClientRect().top, h: c.offsetHeight }; });
+      cards.forEach(function (c, i) {
+        var k = 0; for (var n = i + 1; n < cards.length; n++) k += clamp((r[i].t + r[i].h - r[n].t) / r[i].h, 0, 1);
+        c.style.transform = k > .001 ? "scale(" + (1 - k * .028).toFixed(4) + ")" : "none";
+      });
+      requestAnimationFrame(tick);
+    }
+    onScreen(grid, function (s) { if (s && !live) { live = true; requestAnimationFrame(tick); } live = s; });
+  }
+
+  // ---- 7. About: words light up at reading height and stay lit ----
+  function reading() {
+    var words = [];
+    $$(".about-text p").forEach(function (p) {
+      var t = p.textContent.trim().split(/\s+/); p.textContent = "";
+      t.forEach(function (w, i) { var s = el("span", "wd"); s.textContent = w; if (i) p.append(" "); p.append(s); words.push(s); });
+    });
+    var next = 0, live = false, box = $(".about-text");
+    function tick() {
+      if (!live || next >= words.length) return;
+      var line = innerHeight * .8, n = 0;
+      while (next < words.length && n < 3) { // a few per frame, so fast scrolling still sweeps through
+        var b = words[next].getBoundingClientRect();
+        if (b.top + (b.left / innerWidth) * 40 > line) break;
+        words[next++].classList.add("lit"); n++;
+      }
+      requestAnimationFrame(tick);
+    }
+    onScreen(box, function (s) { if (s && !live) { live = true; requestAnimationFrame(tick); } live = s; });
+  }
+
+  // ---- 8. Theme change opens as a circle from the button ----
+  function theme() {
+    var b = $(".theme-toggle"), pass = false;
+    if (!document.startViewTransition) return;
+    b.addEventListener("click", function (e) {
+      if (pass) return;
+      e.stopImmediatePropagation();
+      var q = b.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add("vt");
+      var t = document.startViewTransition(function () { pass = true; b.click(); pass = false; });
+      t.ready.then(function () {
+        root.animate({ clipPath: ["circle(0 at " + x + "px " + y + "px)", "circle(" + R + "px at " + x + "px " + y + "px)"] }, { duration: 620, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" });
+      }).catch(function () {});
+      var end = function () { root.classList.remove("vt"); }; t.finished.then(end, end);
+    }, true);
+  }
+
+  // ---- 9. Footer name: letter weight follows the pointer, or drifts as a wave on phones ----
+  function bigName() {
+    var box = el("div", "big-name container"), live = false, px = null, W = [];
+    box.setAttribute("aria-hidden", "true");
+    "DILAWAR ZAMAN".split("").forEach(function (c) { box.appendChild(c === " " ? el("i", "sp") : el("span", "", c)); });
+    $(".footer-bottom").before(box);
+    var L = $$("span", box); L.forEach(function () { W.push(200); });
+    box.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") px = e.clientX; });
+    box.addEventListener("pointerleave", function () { px = null; });
+    function tick(t) {
+      if (!live) return;
+      var w = box.clientWidth, left = box.getBoundingClientRect().left;
+      var c = px === null ? (Math.sin(t / 1500) * .62 + .5) * w : px - left;
+      L.forEach(function (s, i) {
+        var d = Math.abs((i + .5) / L.length * w - c) / w, g = 200 + 600 * Math.exp(-d * d * 26);
+        W[i] += (g - W[i]) * .12; var n = Math.round(W[i] / 10) * 10;
+        if (s._w !== n) { s._w = n; s.style.fontWeight = n; }
+      });
+      requestAnimationFrame(tick);
+    }
+    onScreen(box, function (s) { if (s && !live) { live = true; requestAnimationFrame(tick); } live = s; });
+  }
+
+  // ---- 10. Mouse only: buttons lean towards the pointer, service cards light up under it ----
+  function pointer() {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    $$(".btn-primary, .round-btn").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transition = "translate .12s"; b.style.translate = clamp((e.clientX - r.left - r.width / 2) * .22, -12, 12).toFixed(1) + "px " + clamp((e.clientY - r.top - r.height / 2) * .3, -8, 8).toFixed(1) + "px";
+      });
+      b.addEventListener("pointerleave", function () { b.style.transition = "translate .6s cubic-bezier(.2,1.8,.4,1)"; b.style.translate = "0 0"; });
+    });
+    $$(".service-card").forEach(function (c) {
+      c.addEventListener("pointermove", function (e) { var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+    });
+  }
+
+  safe(portrait); safe(rack); safe(process); safe(stack); safe(reading); safe(ribbon); safe(reveals); safe(ambient); safe(theme); safe(bigName); safe(pointer);
+  safe(function () { $(".site-header").appendChild(el("div", "read-bar")); });
 })();
