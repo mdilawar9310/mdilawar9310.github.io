@@ -1,0 +1,200 @@
+[
+  {
+    "slug": "android-app-development",
+    "nav": "Android app development",
+    "title": "Android App Development Services | Dilawar Zaman",
+    "description": "Hire a freelance Android app developer in Pakistan. Native Kotlin and Java apps, tested on real devices and published on Google Play. Get a free quote.",
+    "h1": "Android app development in Kotlin and Java",
+    "lead": "You bring the idea. I design, build, test and publish a native Android app, and hand you the full source code at the end.",
+    "keywords": "android app development, android app developer, hire android app developer, freelance android developer, Kotlin developer, Java android developer, custom android app, mobile app development, Flutter developer",
+    "whatsapp": "Hi Dilawar, I'd like a quote for a new Android app.",
+    "included_title": "What you get",
+    "included": [
+      ["Native Kotlin or Java code", "Built in Android Studio with Jetpack Compose or XML layouts. Flutter is an option when you also plan an iPhone version."],
+      ["Screens that fit every phone", "Layouts are checked on small and large displays, in light and dark mode, and with larger text sizes."],
+      ["Works offline when it can", "Data is stored on the phone first, so the app opens fast and stays useful without a connection."],
+      ["Real-device testing", "Each build runs on real Android phones to catch crashes, layout problems and slow screens."],
+      ["Signed release build", "A signed AAB ready for Play Console, plus the keystore and its passwords, which stay with you."],
+      ["Full source code", "Clean, structured code that you or another developer can continue later."]
+    ],
+    "steps_title": "How an app project runs",
+    "steps": [
+      ["Scope", "We list the screens and features for the first version, and I send a fixed plan, price and timeline."],
+      ["Design and build", "You see working builds during the project, so changes happen early."],
+      ["Test", "I fix problems found on real devices before you sign off."],
+      ["Launch", "The app goes live on your own Play Console account, and I hand over the code."]
+    ],
+    "apps": ["scanmate", "prism-harbor"],
+    "faq": [
+      ["How much does it cost to build an Android app?", "It depends on the number of screens, whether the app needs a server or user accounts, and how custom the design is. Send me your feature list and I'll reply with a price before any work starts."],
+      ["Should I choose native Android or Flutter?", "Choose native Kotlin or Java if you only need Android or rely on device features such as the camera. Choose Flutter if you want Android and iPhone from one codebase."],
+      ["Do I need my own Google Play account?", "Yes, I recommend it. When the app is published on your account, you own the listing, the reviews and any earnings. I can guide you through setting it up."],
+      ["Can you continue an app another developer started?", "Usually, yes. Share the source code and I'll review it first, then tell you honestly whether it's better to continue or rebuild."]
+    ]
+  },
+  {
+    "slug": "android-game-development",
+    "nav": "Android game development",
+    "title": "Android Game Developer for Hire | Dilawar Zaman",
+    "description": "Android game development by a freelance developer in Pakistan: puzzle, arcade, runner and casual games. Play four of my live games, then get a quote.",
+    "h1": "Android game developer for puzzle, arcade and casual games",
+    "lead": "I build 2D and casual Android games with levels, scoring and smooth controls. Four of my games are live on Google Play, so you can play them before you hire me.",
+    "keywords": "android game developer, android game development, hire game developer, mobile game developer, puzzle game development, casual game developer, arcade game development, game developer in Pakistan",
+    "whatsapp": "Hi Dilawar, I'd like a quote for an Android game.",
+    "included_title": "What goes into your game",
+    "included": [
+      ["Gameplay that feels right", "Controls, physics and difficulty are tuned on real phones until the game is fun to play."],
+      ["Level systems", "Hand-made or generated levels with stars, worlds and unlocks. Tilt Maze has 120 levels and Brick Breaker has 150."],
+      ["Game modes and progression", "Campaign, endless and timed modes, daily rewards, skins and upgrades, depending on your idea."],
+      ["Original look and sound", "Artwork, effects and music made or licensed for your game, not copied from another one."],
+      ["Ads or purchases, if you want them", "I can add AdMob ads or in-app purchases in places that don't spoil the game."],
+      ["Store-ready release", "Signed AAB, icon, screenshots and listing text for Google Play."]
+    ],
+    "steps_title": "From idea to a playable game",
+    "steps": [
+      ["Concept", "We agree on the core loop: what the player does, wins and comes back for."],
+      ["Prototype", "You get a small playable build early, to check that the main idea is fun."],
+      ["Full game", "I add levels, menus, sound, saving and polish."],
+      ["Release", "We test on real devices and publish on your Play Console account."]
+    ],
+    "apps": ["tilt-maze", "brick-breaker", "wildroot-run", "prism-harbor"],
+    "faq": [
+      ["What types of games do you make?", "Puzzle, arcade, brick breaker, maze, block and runner games. I don't take on large online multiplayer games, because those need a full team."],
+      ["Can you make a game like one I already play?", "I can make a game in the same genre with its own name, art and levels. I don't copy another game's characters or design, because Google Play can remove apps for that."],
+      ["Can the game work offline?", "Yes. All four of my live games work offline and save progress on the phone."],
+      ["Will I own the game?", "Yes. You receive the source code, artwork made for the game and the signing keystore."]
+    ]
+  },
+  {
+    "slug": "android-bug-fixing",
+    "nav": "Bug and crash fixing",
+    "title": "Fix Android App Crashes and Bugs | Dilawar Zaman",
+    "description": "Android app crashing, freezing or rejected? I find the cause and fix crashes, ANRs, layout bugs and Play Console warnings in Kotlin and Java apps.",
+    "h1": "Android app bug fixing and crash fixes",
+    "lead": "If your app crashes, freezes or gets warnings in Play Console, I'll find the cause, fix it and explain what went wrong in plain words.",
+    "keywords": "fix android app crash, android bug fixing, ANR fix, android app not working, Play Console warnings, android developer for bug fix, hire android developer, app maintenance",
+    "whatsapp": "Hi Dilawar, my Android app has a bug I need fixed.",
+    "included_title": "Problems I fix",
+    "included": [
+      ["Crashes on launch or in use", "I read the stack trace from Play Console or Logcat, reproduce the crash and fix the real cause."],
+      ["ANRs and freezing", "Slow work is moved off the main thread so the app keeps responding."],
+      ["Broken layouts", "Cut-off text, overlapping buttons, and screens hidden behind the status or navigation bar."],
+      ["Problems on certain phones", "Issues that only appear on some brands, screen sizes or Android versions."],
+      ["Build errors", "Projects that no longer compile because of old Gradle, plugin or library versions."],
+      ["Play Console warnings", "Policy, permission and pre-launch report issues that block or delay your update."]
+    ],
+    "steps_title": "How a fix works",
+    "steps": [
+      ["Tell me the problem", "Send a description, a screen recording or the Play Console error."],
+      ["Diagnosis", "I check the code and logs, then confirm the cause and the price."],
+      ["Fix and test", "I fix the problem and test the areas around it, so nothing else breaks."],
+      ["Handover", "You get the updated code, a signed build and a short note on what changed."]
+    ],
+    "apps": [],
+    "faq": [
+      ["What do you need from me to start?", "The source code, the error message or a screen recording, and the phone model and Android version where the problem happens."],
+      ["Can you fix an app if I lost the source code?", "Not in the same way. Without the source, parts of the app usually have to be rebuilt. I'll look at what you still have and tell you what's possible."],
+      ["What if I lost my upload key?", "If your app uses Play App Signing, the account owner can ask Google to reset the upload key. I can help you prepare the request and the new key."],
+      ["Do you charge for finding the problem?", "I look at the details you send for free and tell you what I think it is. If it needs deeper investigation in the code, I'll give you a price first."]
+    ]
+  },
+  {
+    "slug": "target-api-update",
+    "nav": "Target API updates",
+    "title": "Android Target API 36 Update Service | Dilawar Zaman",
+    "description": "Google Play now needs API level 36 for app updates. I upgrade your target API, Gradle and libraries, fix what breaks, and give you a tested AAB.",
+    "h1": "Target API level 36 updates for Google Play",
+    "lead": "Since 31 August 2026, new apps and updates on Google Play must target Android 16 (API level 36). I'll upgrade your app and fix what breaks along the way.",
+    "keywords": "target API level 36, update target SDK, Android 16 update, Google Play target API requirement, targetSdkVersion 36, Gradle upgrade, android library update, 16 KB page size, android developer",
+    "whatsapp": "Hi Dilawar, I need my Android app updated to the latest target API.",
+    "included_title": "What the update covers",
+    "included": [
+      ["Target and compile SDK", "Moved to API level 36, with the behaviour changes of each Android version handled."],
+      ["Gradle and Kotlin upgrade", "Android Gradle Plugin, Gradle, Kotlin and Java versions updated to work together."],
+      ["Library updates", "Old or removed libraries are replaced, including ads, billing and support libraries."],
+      ["Edge-to-edge screens", "Content no longer hides behind the status bar or navigation bar on new Android versions."],
+      ["Permissions", "Notifications, photos and storage permissions updated to the current rules."],
+      ["16 KB page size check", "Native libraries are checked so the app runs on newer devices."]
+    ],
+    "steps_title": "How the update runs",
+    "steps": [
+      ["Review", "I check your project's current versions and list everything that needs to change."],
+      ["Upgrade", "Versions are raised step by step, so each problem is easy to find."],
+      ["Test", "The app is tested on new and older Android versions."],
+      ["Release", "You receive a signed AAB, or I upload it to Play Console for you."]
+    ],
+    "apps": [],
+    "faq": [
+      ["What happens if I don't update my app?", "You can't publish updates that target an older level. Apps that target below Android 15 (API level 35) also stop being shown to new users whose phones run a newer Android version than the app targets."],
+      ["Will my current users lose the app?", "No. People who already installed it can keep using it. The limits affect new installs on newer phones and your ability to publish updates."],
+      ["My project is several years old. Can it still be updated?", "Usually, yes. Very old projects need more steps, and sometimes a library has to be replaced. I'll review the project before giving you a price."],
+      ["Will the update change how my app looks?", "Only where new Android versions require it, such as the edges of the screen. I'll show you anything visible before release."]
+    ]
+  },
+  {
+    "slug": "google-play-publishing",
+    "nav": "Google Play publishing",
+    "title": "Google Play Publishing Service | Dilawar Zaman",
+    "description": "Get your Android app published on Google Play: signed AAB, store listing, data safety form, content rating and the 12-tester closed test explained.",
+    "h1": "Google Play Store publishing help",
+    "lead": "Finished your app but stuck in Play Console? I prepare the release, complete the forms with you, and guide the app through review on your own account.",
+    "keywords": "publish app on Google Play, Google Play publishing service, Play Store app upload, Play Console help, 12 testers 14 days, signed AAB, app store listing, data safety form",
+    "whatsapp": "Hi Dilawar, I need help publishing my app on Google Play.",
+    "included_title": "What I take care of",
+    "included": [
+      ["Signed AAB", "A correct release build with Play App Signing, and a keystore that you keep safely."],
+      ["Store listing", "App name, short and full description, written around what people really search for."],
+      ["Graphics", "Icon, feature graphic and screenshots in the sizes Google Play asks for."],
+      ["Policy forms", "Data safety, content rating, target audience, ads and app access, filled in truthfully."],
+      ["Testing tracks", "Internal and closed tests set up, with a clear plan for your testers."],
+      ["Review problems", "If Google rejects the app, I read the reason, fix the issue and help you resubmit."]
+    ],
+    "steps_title": "How publishing works",
+    "steps": [
+      ["Check", "I review your app and account for anything likely to cause a rejection."],
+      ["Prepare", "I create the release build, listing text and graphics."],
+      ["Test", "We run the closed test if your account needs one."],
+      ["Publish", "The app is submitted, and I help until it's live."]
+    ],
+    "apps": ["scanmate", "tilt-maze"],
+    "faq": [
+      ["What is the 12 testers rule?", "Personal developer accounts created after 13 November 2023 must run a closed test with at least 12 testers, opted in for 14 days in a row, before they can apply to publish publicly. I set the test up and explain what your testers need to do."],
+      ["Can you publish my app on your account?", "No. The app should be on your own account, so you keep full control of it. That also protects you if we ever stop working together."],
+      ["Can you guarantee that Google approves my app?", "No one can honestly promise that, because the decision is Google's. I can fix the common causes of rejection before you submit."],
+      ["How long does Google's review take?", "It varies. New accounts and first releases often take longer than updates, so plan some extra days before any launch date."]
+    ]
+  },
+  {
+    "slug": "shopify-development",
+    "nav": "Shopify and frontend",
+    "title": "Shopify & Frontend Developer in Pakistan | Dilawar Zaman",
+    "description": "Shopify theme changes, custom Liquid sections, speed and mobile fixes by a frontend developer in Pakistan. HTML, CSS and JavaScript. Free quote.",
+    "h1": "Shopify theme customization and frontend development",
+    "lead": "I change Shopify themes, build custom sections and fix layout problems with Liquid, HTML, CSS and JavaScript. It's also my day job, as a frontend developer at Fixpertify since April 2024.",
+    "keywords": "Shopify developer, Shopify developer in Pakistan, Shopify theme customization, Liquid developer, frontend developer, custom Shopify section, web developer, HTML CSS JavaScript developer",
+    "whatsapp": "Hi Dilawar, I need some work done on my Shopify store.",
+    "included_title": "What I can do for your store",
+    "included": [
+      ["Custom sections", "New Liquid sections that you can edit yourself in the theme editor."],
+      ["Theme changes", "Header, product page, cart and collection page changes that match your brand."],
+      ["Mobile fixes", "Broken spacing, slow menus and buttons that are hard to tap on phones."],
+      ["Speed clean-up", "Heavy images, unused app code and scripts that slow your pages down."],
+      ["Landing pages", "Single pages for a product or campaign, in Shopify or as a fast static site."],
+      ["Small fixes", "One-off changes that your theme settings don't allow."]
+    ],
+    "steps_title": "How store work runs",
+    "steps": [
+      ["Request", "Send your store link and what you want changed. Screenshots help."],
+      ["Quote", "I check the theme and reply with a price and timeline."],
+      ["Work on a copy", "Changes are made on a duplicate theme, so your live store isn't affected."],
+      ["Publish", "You preview and approve it, then it goes live."]
+    ],
+    "apps": [],
+    "faq": [
+      ["Will my store go offline while you work?", "No. I work on a duplicate of your theme, and you approve the preview before it's published."],
+      ["How do I give you access safely?", "Use a Shopify collaborator or staff request with only the permissions needed. Never send your password."],
+      ["Can you build a complete store?", "Yes, for small stores that use an existing theme. Tell me how many products you have and which features you need."],
+      ["Do you also make normal websites?", "Yes. I build small, fast sites with HTML, CSS and JavaScript, like this portfolio."]
+    ]
+  }
+]

@@ -8,6 +8,7 @@ import hashlib
 import html
 import json
 import re
+import urllib.parse
 from pathlib import Path
 
 from PIL import Image
@@ -105,7 +106,7 @@ def faq_items(page):
     return [(strip(q), strip(a)) for q, a in items]
 
 
-def json_ld(apps, faqs, modified):
+def json_ld(apps, faqs, modified, services):
     person = SITE + "#person"
     graph = [
         {
@@ -115,7 +116,7 @@ def json_ld(apps, faqs, modified):
             "description": "Freelance Android app developer, mobile app developer and game developer in Pakistan who builds native apps and games in Kotlin and Java, and Flutter apps, and publishes them on Google Play for clients worldwide.",
             "url": SITE, "image": SITE + "assets/img/dilawar-zaman.webp",
             "email": "mailto:mdilawar9310@gmail.com",
-            "address": {"@type": "PostalAddress", "addressCountry": "PK"},
+            "address": {"@type": "PostalAddress", "addressLocality": "Multan", "addressRegion": "Punjab", "addressCountry": "PK"},
             "nationality": {"@type": "Country", "name": "Pakistan"},
             "hasOccupation": {
                 "@type": "Occupation", "name": "Android App Developer",
@@ -136,15 +137,21 @@ def json_ld(apps, faqs, modified):
         },
         {
             "@type": "ProfilePage", "@id": SITE + "#profile", "url": SITE,
-            "name": "Dilawar Zaman | Android & Mobile App Developer in Pakistan",
+            "name": "Android App Developer for Hire in Pakistan | Dilawar Zaman",
             "dateModified": modified, "isPartOf": {"@id": SITE + "#website"}, "mainEntity": {"@id": person},
         },
         {
             "@type": "ProfessionalService", "@id": SITE + "#service",
             "name": "Dilawar Zaman, Freelance Android App Developer", "url": SITE,
             "image": SITE + "assets/img/og-image.png", "founder": {"@id": person},
-            "address": {"@type": "PostalAddress", "addressCountry": "PK"},
-            "areaServed": "Worldwide",
+            "address": {"@type": "PostalAddress", "addressLocality": "Multan", "addressRegion": "Punjab", "addressCountry": "PK"},
+            "areaServed": "Worldwide", "email": "mailto:mdilawar9310@gmail.com",
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog", "name": "Development services",
+                "itemListElement": [
+                    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": v["h1"], "url": f"{SITE}services/{v['slug']}/"}} for v in services
+                ],
+            },
             "serviceType": ["Android app development", "Mobile app development", "Android game development", "Flutter app development", "Android bug fixing", "Target API updates", "Google Play publishing"],
         },
         {
@@ -170,7 +177,104 @@ def json_ld(apps, faqs, modified):
         },
     ]
     # Escape "<" so the JSON can never close the <script> tag early.
+    return dumps_ld(graph)
+
+
+def dumps_ld(graph):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
+def service_page(sv, services, apps, home, css, modified):
+    """One page per service: shares the header and footer of the built home page, with its own text and tags."""
+    url = f"{SITE}services/{sv['slug']}/"
+    wa = "https://wa.me/923321709310?text=" + urllib.parse.quote(sv["whatsapp"])
+    title, desc = esc(sv["title"]), esc(sv["description"])
+    absolute = lambda h: re.sub(r'(href|src)="(#|assets/)', r'\1="/\2', h)
+    header = absolute(home[home.index('<a class="skip-link"'):home.index('<main id="main">')]).replace('href="/#main"', 'href="#main"')
+    footer = absolute(home[home.index('<footer class="site-footer">'):home.index("<!-- Lightbox -->")])
+    cards = lambda rows: "".join(f'<article class="service-card"><h3>{esc(a)}</h3><p>{esc(b)}</p></article>' for a, b in rows)
+    steps = "".join(f'<li class="process-step"><span class="step-num">0{i}</span><h3>{esc(a)}</h3><p>{esc(b)}</p></li>' for i, (a, b) in enumerate(sv["steps"], 1))
+    faq = "".join(f'<details class="faq-item"><summary>{esc(a)}</summary><p>{esc(b)}</p></details>' for a, b in sv["faq"])
+    shown = [a for s in sv["apps"] for a in apps if a["slug"] == s]
+    mini = "".join(
+        f'<a class="mini-app" href="{PLAY}{a["package"]}" target="_blank" rel="noopener"><img src="/assets/apps/{a["slug"]}/icon.webp" width="68" height="68" loading="lazy" alt="{esc(a["name"])} app icon">'
+        f'<span><strong>{esc(a["name"])}</strong><span>{esc(a["description"])}</span></span></a>' for a in shown)
+    work = f'<section class="section container"><div class="section-head"><h2>Live on Google Play</h2><p class="section-sub">Install these and judge the quality yourself.</p></div><div class="mini-apps">{mini}</div></section>' if shown else ""
+    related = "".join(f'<li><a href="/services/{o["slug"]}/">{esc(o["nav"])}</a></li>' for o in services if o is not sv)
+    ld = dumps_ld([
+        {"@type": "Service", "@id": url + "#service", "name": sv["h1"], "serviceType": sv["nav"], "description": sv["description"], "url": url,
+         "areaServed": "Worldwide", "provider": {"@type": "Person", "@id": SITE + "#person", "name": "Dilawar Zaman", "url": SITE,
+                                                  "jobTitle": "Android App Developer", "image": SITE + "assets/img/dilawar-zaman.webp"}},
+        {"@type": "WebPage", "@id": url, "url": url, "name": sv["title"], "description": sv["description"], "inLanguage": "en",
+         "dateModified": modified, "isPartOf": {"@id": SITE + "#website"}, "about": {"@id": url + "#service"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": sv["nav"], "item": url}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in sv["faq"]]},
+    ])
+    return f"""<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <meta name="keywords" content="{esc(sv['keywords'])}">
+  <meta name="author" content="Dilawar Zaman">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="{url}">
+  <meta name="theme-color" content="#0d0f14">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Dilawar Zaman">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{SITE}assets/img/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dilawar Zaman, Android App and Game Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:description" content="{desc}">
+  <meta name="twitter:image" content="{SITE}assets/img/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try {{ var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); }} catch (e) {{}}</script>
+  <style>{css.replace("assets/fonts/", "/assets/fonts/")}</style>
+  <script type="application/ld+json">{ld}</script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  {header}<main id="main">
+    <section class="sv-hero">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/#services">Services</a></li><li aria-current="page">{esc(sv['nav'])}</li></ol></nav>
+      <h1>{esc(sv['h1'])}</h1>
+      <p class="hero-lead">{esc(sv['lead'])}</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="{wa}" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn btn-ghost" href="/#contact">Get a free quote</a></div>
+      <p class="sv-by"><img src="/assets/img/dilawar-zaman-320.webp" width="48" height="48" alt="Dilawar Zaman"><span>Dilawar Zaman, Android developer in Multan, Pakistan. Working with clients worldwide.</span></p>
+    </section>
+    <section class="section container"><div class="section-head"><h2>{esc(sv['included_title'])}</h2></div><div class="services-grid">{cards(sv['included'])}</div></section>
+    <section class="section container"><div class="section-head"><h2>{esc(sv['steps_title'])}</h2></div><ol class="process-grid">{steps}</ol></section>
+    {work}
+    <section class="section container"><div class="section-head"><h2>Common questions</h2></div><div class="faq-list">{faq}</div>
+      <div class="cta-band"><div><h3>Ready to start?</h3><p>Tell me what you need and I'll reply with a clear plan, timeline and price.</p></div><a class="btn btn-primary" href="/#contact">Get a free quote</a></div></section>
+    <section class="section container"><div class="section-head"><h2>Other services</h2></div><ul class="related">{related}</ul></section>
+  </main>
+  {footer}
+</body>
+</html>
+"""
+
+
+def version_scripts(page):
+    """Version each script by its content, so browsers never mix a new page with an old cached script."""
+    return re.sub(r'src="/?(assets/js/[\w.-]+\.js)"',
+                  lambda m: f'src="/{m[1]}?v={hashlib.sha256((ROOT / m[1]).read_bytes()).hexdigest()[:8]}"', page)
 
 
 def minify_css(css):
@@ -185,6 +289,7 @@ def main():
     # Google wants a full date-time with a time zone for dateModified (Pakistan time, UTC+5).
     modified = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5))).replace(microsecond=0).isoformat()
     apps = json.loads((ROOT / "data/apps.json").read_text(encoding="utf-8"))
+    services = json.loads((ROOT / "data/services.json").read_text(encoding="utf-8"))
     page = (ROOT / "src/index.html").read_text(encoding="utf-8")
     css = minify_css((ROOT / "src/styles.css").read_text(encoding="utf-8"))
     css = css.replace("../fonts/", "assets/fonts/")  # path is now relative to index.html
@@ -197,15 +302,18 @@ def main():
         .replace("{{WHATSAPP}}", WHATSAPP)
         .replace("{{KEYWORDS}}", esc(KEYWORDS))
         .replace("{{YEAR}}", today[:4])
+        .replace("{{SERVICE_LINKS}}", "\n".join(f'          <li><a href="/services/{v["slug"]}/">{esc(v["nav"])}</a></li>' for v in services))
     )
-    out = out.replace("{{JSONLD}}", json_ld(apps, faq_items(out), modified))
-    # Version each script by its content, so browsers never mix a new page with an old cached script.
-    out = re.sub(r'src="(assets/js/[\w.-]+\.js)"',
-                 lambda m: f'src="{m[1]}?v={hashlib.sha256((ROOT / m[1]).read_bytes()).hexdigest()[:8]}"', out)
+    out = out.replace("{{JSONLD}}", json_ld(apps, faq_items(out), modified, services))
+    out = version_scripts(out)
     leftover = re.findall(r"\{\{\w+\}\}", out)
     if leftover:
         raise SystemExit(f"Unfilled placeholders: {leftover}")
     (ROOT / "index.html").write_text(out, encoding="utf-8", newline="\n")
+    for v in services:
+        d = ROOT / "services" / v["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(version_scripts(service_page(v, services, apps, out, css, modified)), encoding="utf-8", newline="\n")
 
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -213,10 +321,10 @@ def main():
         '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         f"  <url>\n    <loc>{SITE}</loc>\n    <lastmod>{today}</lastmod>\n"
         f"    <image:image>\n      <image:loc>{SITE}assets/img/dilawar-zaman.webp</image:loc>\n    </image:image>\n"
-        "  </url>\n</urlset>\n",
+        "  </url>\n" + "".join(f"  <url>\n    <loc>{SITE}services/{v['slug']}/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n" for v in services) + "</urlset>\n",
         encoding="utf-8", newline="\n",
     )
-    print(f"Built index.html: {len(apps)} apps, {len(faq_items(out))} FAQs, {len(out) // 1024} KB")
+    print(f"Built index.html and {len(services)} service pages: {len(apps)} apps, {len(faq_items(out))} FAQs, {len(out) // 1024} KB")
 
 
 if __name__ == "__main__":

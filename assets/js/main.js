@@ -65,6 +65,8 @@
     });
   });
 
+  if (!grid) return; // service pages have no app grid, screenshot viewer or quote form
+
   // ---- Screenshot lightbox ----
   var lb = document.getElementById("lightbox");
   var lbImg = document.getElementById("lb-img");

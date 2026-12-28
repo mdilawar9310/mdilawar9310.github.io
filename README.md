@@ -11,11 +11,12 @@ keeps it fast and fully readable by search engines.
 - `src/index.html` — the page template (edit text here, never in `index.html`)
 - `src/styles.css` — all styles (inlined into the page by the build)
 - `data/apps.json` — the list of apps shown in "Selected work"
+- `data/services.json` — text, title, description and FAQ of each page in `services/`
 - `assets/js/main.js` — theme toggle, menu, filters, screenshot viewer, quote form
 - `assets/js/motion.js` — scroll and touch effects (code portrait, app rail, 3D process phone, skills ribbon, blur-in
   reveals). Optional: remove its script tag in `src/index.html` and the page falls back to plain cards
 - `tools/build.py` — builds `index.html` and `sitemap.xml`
-- `index.html`, `sitemap.xml` — generated, don't edit by hand
+- `index.html`, `services/*/index.html`, `sitemap.xml` — generated, don't edit by hand
 
 ## Build
 
