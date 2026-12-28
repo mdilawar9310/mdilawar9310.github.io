@@ -245,7 +245,7 @@ p { margin: 0; }
 .filter:hover { color: var(--text); border-color: var(--accent); }
 .filter.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
-.apps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.apps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .app-card {
   --app-color: var(--accent);
   position: relative; overflow: hidden;
@@ -293,6 +293,7 @@ p { margin: 0; }
   background: var(--bg-elev); color: var(--text-soft); font-size: .78rem; font-weight: 600;
 }
 /* Featured app: full-width card, details left, larger screenshots right */
+.app-card.is-featured[hidden] { display: none; }
 .app-card.is-featured {
   grid-column: 1 / -1;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
