@@ -118,6 +118,27 @@
     }
   });
 
+  // ---- Review form: opens WhatsApp or email; approved reviews go in data/reviews.json ----
+  var rForm = document.getElementById("review-form");
+  if (rForm) rForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var via = (e.submitter && e.submitter.value) || "whatsapp", f = rForm.elements;
+    var rating = f.rating.value, rBox = document.getElementById("r-rating");
+    var checks = [[f.name, f.name.value.trim(), f.name], [rBox, rating, f.rating[0]], [f.text, f.text.value.trim(), f.text]];
+    checks.forEach(function (c) { c[0].setAttribute("aria-invalid", String(!c[1])); });
+    var bad = checks.filter(function (c) { return !c[1]; });
+    document.getElementById("r-error").hidden = bad.length === 0;
+    if (bad.length) { bad[0][2].focus(); return; }
+
+    var text = "Hi Dilawar, here is my review.\n\n" +
+      "Name: " + f.name.value.trim() + "\n" +
+      (f.project.value.trim() ? "Project: " + f.project.value.trim() + "\n" : "") +
+      "Rating: " + rating + "/5\n\n" +
+      f.text.value.trim();
+    if (via === "email") window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Review from " + f.name.value.trim()) + "&body=" + encodeURIComponent(text);
+    else window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+
   // ---- Quote form: compose a WhatsApp or email message ----
   var form = document.getElementById("quote-form");
   var err = document.getElementById("q-error");

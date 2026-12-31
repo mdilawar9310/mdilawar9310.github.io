@@ -11,6 +11,7 @@ keeps it fast and fully readable by search engines.
 - `src/index.html` — the page template (edit text here, never in `index.html`)
 - `src/styles.css` — all styles (inlined into the page by the build)
 - `data/apps.json` — the list of apps shown in "Selected work"
+- `data/reviews.json` — client reviews shown in "Reviews" (see below)
 - `data/services.json` — text, title, description and FAQ of each page in `services/`
 - `assets/js/main.js` — theme toggle, menu, filters, screenshot viewer, quote form
 - `assets/js/motion.js` — scroll and touch effects (code portrait, app rail, 3D process phone, skills ribbon, blur-in
@@ -25,6 +26,19 @@ Needs Python 3 with Pillow (`pip install pillow`):
     python tools/build.py
 
 Then commit and push. GitHub Pages updates in about a minute.
+
+## Add a review
+
+Reviews sent from the site arrive on WhatsApp or by email. Nothing appears until you add it here.
+Only publish real reviews, in the client's own words and with their permission.
+
+Add an entry to `data/reviews.json`, then run `python tools/build.py`:
+
+    [
+      { "name": "...", "text": "...", "rating": 5, "project": "...", "country": "...", "source": "WhatsApp" }
+    ]
+
+Only `name` and `text` are required. Leave out `rating` if the client didn't give one.
 
 ## Add or remove an app
 

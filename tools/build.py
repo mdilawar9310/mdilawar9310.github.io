@@ -102,6 +102,32 @@ def render_card(app):
     )
 
 
+def render_reviews(reviews):
+    """Heading plus one card per review. With no reviews yet, the heading introduces the form instead."""
+    title = "What clients say" if reviews else "Worked with me? Share your experience"
+    out = f"""      <div class="section-head">
+        <p class="eyebrow">Reviews</p>
+        <h2 id="reviews-title">{title}</h2>
+      </div>"""
+    cards = []
+    for r in reviews:
+        stars = ""
+        if "rating" in r:
+            n = r["rating"]
+            if n not in (1, 2, 3, 4, 5):
+                raise SystemExit(f"Review by {r['name']}: rating must be a whole number from 1 to 5")
+            stars = (f'<div class="review-stars" role="img" aria-label="{n} out of 5 stars">{"★" * n}'
+                     f'<span class="off">{"★" * (5 - n)}</span></div>')
+        about = " · ".join(esc(r[k]) for k in ("project", "country") if r.get(k))
+        source = f'via {esc(r["source"])}' if r.get("source") else ""
+        about = " · ".join(x for x in (about, source) if x)
+        cards.append(f'        <figure class="review">{stars}<blockquote>{esc(r["text"])}</blockquote>'
+                     f'<figcaption><strong>{esc(r["name"])}</strong>{about}</figcaption></figure>')
+    if cards:
+        out += '\n      <div class="reviews-grid">\n' + "\n".join(cards) + "\n      </div>"
+    return out
+
+
 def faq_items(page):
     items = re.findall(r'<details class="faq-item">\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>', page, re.S)
     strip = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
@@ -301,6 +327,7 @@ def main():
     services = json.loads((ROOT / "data/services.json").read_text(encoding="utf-8"))
     products = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
     games = json.loads((ROOT / "data/games.json").read_text(encoding="utf-8"))
+    reviews = json.loads((ROOT / "data/reviews.json").read_text(encoding="utf-8"))
     page = (ROOT / "src/index.html").read_text(encoding="utf-8")
     css = minify_css((ROOT / "src/styles.css").read_text(encoding="utf-8"))
     css = css.replace("../fonts/", "assets/fonts/")  # path is now relative to index.html
@@ -317,6 +344,7 @@ def main():
         .replace("{{GAME_COUNT}}", str(len(games)))
         .replace("{{GAMES}}", shop.game_strip(games))
         .replace("{{YEAR}}", today[:4])
+        .replace("{{REVIEWS}}", render_reviews(reviews))
         .replace("{{SERVICE_LINKS}}", "\n".join(f'          <li><a href="/services/{v["slug"]}/">{esc(v["nav"])}</a></li>' for v in services))
     )
     out = out.replace("{{JSONLD}}", json_ld(apps, faq_items(out), modified, services))

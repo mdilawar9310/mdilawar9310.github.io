@@ -416,6 +416,27 @@ p { margin: 0; }
 .form-actions .btn { flex: 1 1 200px; }
 .form-note { color: var(--text-soft); font-size: .85rem; }
 
+/* Reviews */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; margin-bottom: 28px; }
+.review { display: grid; gap: 14px; align-content: start; margin: 0; padding: 26px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); }
+.review blockquote { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.review figcaption { color: var(--text-soft); font-size: .93rem; }
+.review figcaption strong { display: block; color: var(--text); font-size: 1rem; }
+.review-stars { color: var(--accent); letter-spacing: 3px; line-height: 1; }
+.review-stars .off { color: var(--border); }
+.review-ask { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; }
+.optional { color: var(--text-soft); font-weight: 400; }
+.rating { border: 0; margin: 0; padding: 0; }
+.rating legend { padding: 0; margin-bottom: 6px; font-weight: 700; font-size: .92rem; }
+.rating-stars { display: flex; width: fit-content; margin-left: -8px; }
+.rating-stars label { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; cursor: pointer; }
+.rating-stars input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.rating-stars svg { width: 30px; height: 30px; fill: transparent; stroke: var(--text-soft); stroke-width: 1.6; stroke-linejoin: round; transition: fill .15s, stroke .15s; }
+.rating-stars label:has(input:checked) svg, .rating-stars label:has(~ label input:checked) svg { fill: var(--accent); stroke: var(--accent); }
+.rating-stars label:has(input:focus-visible) { outline: 2px solid var(--accent); }
+.rating[aria-invalid="true"] .rating-stars svg { stroke: #ef4444; }
+
 /* Sticky contact bar on phones */
 .mobile-cta { display: none; }
 
@@ -478,7 +499,7 @@ p { margin: 0; }
 .lb-next { grid-column: 3; }
 
 /* Responsive */
-@media (max-width: 1080px) {
+@media (max-width: 1150px) {
   .nav-cta { margin-left: auto; }
   .nav-toggle { display: grid; }
   .nav-links {

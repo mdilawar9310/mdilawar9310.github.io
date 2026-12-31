@@ -35,7 +35,8 @@
     function blobs(t, extra) {
       ctx.beginPath();
       pts.forEach(function (p) {
-        var a = clamp((t - p.t) / LIFE, 0, 1), r = size * .15 * Math.min(1, (t - p.t) / 130 + .35) * (1 - a * a * a) + extra;
+        // A slow frame can start before the point was added, so never let the age go below 0
+        var age = Math.max(0, t - p.t), a = clamp(age / LIFE, 0, 1), r = size * .15 * Math.min(1, age / 130 + .35) * (1 - a * a * a) + extra;
         if (a < 1) { ctx.moveTo(p.x + r, p.y); ctx.arc(p.x, p.y, r, 0, 6.2832); }
       });
       ctx.fill();
@@ -266,11 +267,11 @@
     mark(".section-head > *", "-44px", "0", 3);
     mark(".service-card", "0", "46px", 3);
     mark(".skill-group", "50px", "0", 3);
-    mark(".timeline-item, .contact-card, .cta-band", "0", "50px"); mark(".faq-item", "0", "26px", 4);
+    mark(".timeline-item, .contact-card, .cta-band", "0", "50px"); mark(".faq-item, .review", "0", "26px", 4);
   }
   function ambient() {
     var box = el("div", "amb"), map = {}; box.setAttribute("aria-hidden", "true");
-    [["#main", "#f5a623"], ["#work", "#5b8def"], ["#services", "#e08a4f"], ["#why", "#45b36b"], ["#process", "#7a74e8"], ["#about", "#2fa6b5"], ["#contact", "#f5a623"], ["#faq", "#5b8def"]].forEach(function (a) {
+    [["#main", "#f5a623"], ["#work", "#5b8def"], ["#services", "#e08a4f"], ["#why", "#45b36b"], ["#process", "#7a74e8"], ["#about", "#2fa6b5"], ["#reviews", "#45b36b"], ["#contact", "#f5a623"], ["#faq", "#5b8def"]].forEach(function (a) {
       var i = el("i"); i.style.setProperty("--c", a[1]); box.appendChild(i); map[a[0]] = i;
     });
     document.body.prepend(box); map["#main"].classList.add("on");
